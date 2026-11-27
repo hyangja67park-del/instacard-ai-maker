@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF4E8">
+<title>샛별조명 블로그 글 자동 작성기</title>
+<style>
+  :root{
+    --cream:#FAF4E8;
+    --ivory:#FFFDF8;
+    --charcoal:#292521;
+    --charcoal-2:#3A342C;
+    --charcoal-soft:#4C463D;
+    --muted:#8B8171;
+    --gold:#B08A3E;
+    --gold-2:#C9A45C;
+    --gold-soft:#DCC395;
+    --line:#E7DCC7;
+    --line-2:#F0E7D6;
+    --shadow:0 10px 30px rgba(74,58,26,.07);
+    --shadow-lg:0 16px 40px rgba(74,58,26,.11);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 50% -220px,#FFF9EC 0%,rgba(255,249,236,0) 72%),
+      var(--cream);
+    color:var(--charcoal);
+    font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    letter-spacing:-0.012em;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+
+  /* ── 헤더 ───────────────────────────────── */
+  .hero{
+    position:relative;
+    padding:42px 20px 34px;
+    text-align:center;
+    background:linear-gradient(180deg,#FFFCF3 0%,rgba(255,252,243,0) 100%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,rgba(231,220,199,0),var(--gold-soft),rgba(231,220,199,0));
+  }
+  .eyebrow{
+    font-size:10.5px;font-weight:800;letter-spacing:.3em;
+    color:var(--gold);text-transform:uppercase;margin:0 0 12px;
+  }
+  .hero h1{
+    margin:0 0 10px;
+    font-size:clamp(21px,4.9vw,33px);
+    font-weight:800;
+    letter-spacing:-0.035em;
+    line-height:1.3;
+    color:var(--charcoal);
+  }
+  .hero .sub{
+    margin:0;font-size:clamp(12.5px,2.5vw,15px);
+    color:var(--charcoal-soft);font-weight:600;
+  }
+  .hero .sub b{color:var(--gold);font-weight:800}
+  .hero .sub2{
+    margin:10px auto 0;max-width:460px;
+    font-size:clamp(12px,2.4vw,13.5px);color:var(--muted);
+  }
+
+  /* ── 레이아웃 ───────────────────────────── */
+  main{
+    max-width:880px;margin:0 auto;
+    padding:22px 16px 72px;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .card{
+    background:var(--ivory);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:20px 18px;
+  }
+  @media(min-width:720px){
+    main{padding:26px 22px 96px;gap:20px}
+    .card{padding:26px 28px;border-radius:20px}
+  }
+
+  /* ── 단계 제목 ──────────────────────────── */
+  .step-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:4px}
+  .step-num{
+    flex:0 0 auto;
+    width:32px;height:32px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#FFF8E8;font-weight:800;font-size:15px;
+    box-shadow:0 4px 10px rgba(176,138,62,.3);
+  }
+  .step-head h2{
+    margin:0;font-size:17.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.4;
+    padding-top:4px;
+  }
+  @media(min-width:720px){.step-head h2{font-size:19px}}
+  .step-head p{margin:5px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+
+  /* ── 촬영 지침 ──────────────────────────── */
+  .guide{padding:0;overflow:hidden}
+  .guide-toggle{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:none;border:none;font:inherit;color:var(--charcoal);
+    padding:18px 18px;cursor:pointer;text-align:left;font-weight:800;font-size:15.5px;
+  }
+  @media(min-width:720px){.guide-toggle{padding:20px 28px}}
+  .guide-toggle:hover{background:#FFFAF0}
+  .guide-toggle .chev{
+    color:var(--gold);font-size:13px;transition:transform .25s ease;flex:0 0 auto;
+  }
+  .guide-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .guide-body{
+    display:grid;grid-template-rows:0fr;
+    transition:grid-template-rows .3s ease;
+    border-top:0 solid var(--line-2);
+  }
+  .guide-body.open{grid-template-rows:1fr;border-top:1px solid var(--line-2)}
+  .guide-inner{overflow:hidden}
+  .guide-list{list-style:none;margin:0;padding:16px 18px 6px;display:flex;flex-direction:column;gap:14px}
+  @media(min-width:720px){.guide-list{padding:20px 28px 8px}}
+  .guide-list li{display:flex;gap:12px;align-items:flex-start}
+  .cut-no{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;
+    background:#FFF6E4;border:1px solid var(--gold-soft);
+    color:var(--gold);font-weight:800;font-size:12.5px;
+    display:grid;place-items:center;margin-top:1px;
+  }
+  .cut-t{font-weight:700;font-size:14.5px;margin:0}
+  .cut-t em{font-style:normal;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.04em}
+  .cut-d{margin:2px 0 0;font-size:13px;color:var(--charcoal-soft);line-height:1.55}
+  .guide-tip{
+    margin:6px 18px 18px;padding:12px 14px;border-radius:12px;
+    background:#FFF6E4;border:1px dashed var(--gold-soft);
+    font-size:12.5px;color:#6B5A34;line-height:1.6;
+  }
+  @media(min-width:720px){.guide-tip{margin:8px 28px 22px}}
+
+  /* ── 사진 업로드 ────────────────────────── */
+  .dropzone{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    margin-top:16px;padding:26px 16px;
+    border:1.5px dashed var(--gold-soft);border-radius:16px;
+    background:linear-gradient(180deg,#FFFBF2,#FFF6E8);
+    cursor:pointer;text-align:center;transition:background .18s,border-color .18s,transform .18s;
+  }
+  .dropzone:hover,.dropzone.over{background:#FFF2DA;border-color:var(--gold);transform:translateY(-1px)}
+  .dz-icon{
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    background:#fff;border:1px solid var(--gold-soft);color:var(--gold);
+    font-size:22px;font-weight:700;margin-bottom:6px;line-height:1;
+  }
+  .dz-main{font-weight:800;font-size:14.5px;color:var(--charcoal)}
+  .dz-sub{font-size:12.5px;color:var(--muted)}
+
+  .photo-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:16px;padding-bottom:2px;
+  }
+  .photo-bar .cnt{font-size:13px;font-weight:700;color:var(--charcoal-soft)}
+  .photo-bar .cnt span{color:var(--gold)}
+  .link-btn{
+    background:none;border:none;font:inherit;font-size:12.5px;color:var(--muted);
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px;
+  }
+  .link-btn:hover{color:var(--charcoal)}
+
+  .photo-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));
+    gap:11px;margin-top:12px;
+  }
+  @media(min-width:720px){.photo-grid{grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:13px}}
+  .ph{
+    position:relative;display:flex;flex-direction:column;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:#FFFEFB;
+  }
+  .ph img{width:100%;height:94px;object-fit:cover;display:block;background:#F1E9D8}
+  @media(min-width:720px){.ph img{height:108px}}
+  .ph-body{padding:8px}
+  .ph-role{
+    width:100%;font:inherit;font-size:12px;font-weight:700;
+    padding:7px 24px 7px 9px;border-radius:8px;
+    border:1px solid var(--line);background:#FFFCF4;color:var(--charcoal-soft);
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B08A3E' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px;
+    cursor:pointer;text-overflow:ellipsis;
+  }
+  .ph-role:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,62,.15)}
+  .ph-role[data-r="0"]{background-color:#FFF4E2;border-color:#E8CFA4}
+  .ph-role[data-r="1"]{background-color:#FBF3E4;border-color:#E3D3B6}
+  .ph-role[data-r="2"]{background-color:#F4F7EC;border-color:#D2DCBE;color:#4C5A34}
+  .ph-role[data-r="3"]{background-color:#F7F1EA;border-color:#E0D2C2}
+  .ph-role[data-r="4"]{background-color:#F1F1F6;border-color:#D6D6E4;color:#464C63}
+  .ph-idx{
+    position:absolute;top:6px;left:6px;
+    background:rgba(41,37,33,.8);color:#FFF3D9;
+    font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;
+    letter-spacing:.02em;backdrop-filter:blur(2px);
+  }
+  .ph-rm{
+    position:absolute;top:5px;right:5px;
+    width:24px;height:24px;border-radius:50%;
+    display:grid;place-items:center;
+    border:none;background:rgba(41,37,33,.78);color:#FFF3D9;
+    font-size:13px;line-height:1;cursor:pointer;padding:0;
+  }
+  .ph-rm:hover{background:#8C3A2E}
+  .photo-note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+
+  /* ── 입력 필드 ──────────────────────────── */
+  .field{margin-top:20px}
+  .field:first-of-type{margin-top:16px}
+  .fl{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-weight:800;font-size:14px;margin-bottom:8px;color:var(--charcoal);
+  }
+  .fl .mini{
+    width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+    background:#FFF4E0;border:1px solid var(--gold-soft);color:var(--gold);
+    font-size:11.5px;font-weight:800;flex:0 0 auto;
+  }
+  .fl .opt{
+    font-size:11px;font-weight:700;color:var(--muted);
+    background:#F6F1E5;border-radius:999px;padding:2px 8px;letter-spacing:.02em;
+  }
+  .fl .ex{font-size:12px;font-weight:500;color:var(--muted)}
+  input[type="text"],textarea{
+    width:100%;font:inherit;font-size:14.5px;color:var(--charcoal);
+    background:#FFFEFB;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s;
+    line-height:1.55;
+  }
+  input[type="text"]::placeholder,textarea::placeholder{color:#B5AC9B}
+  input[type="text"]:focus,textarea:focus{
+    border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,62,.14);background:#fff;
+  }
+  textarea{min-height:74px;resize:vertical}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .chip{
+    appearance:none;-webkit-appearance:none;font:inherit;
+    font-size:13px;font-weight:600;
+    border:1px solid var(--line);background:#FFFCF5;color:var(--charcoal-soft);
+    border-radius:999px;padding:7px 12px;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,transform .1s;
+    line-height:1.35;
+  }
+  .chip:hover{border-color:var(--gold-soft);background:#FFF5E4;color:var(--charcoal)}
+  .chip:active{transform:scale(.97)}
+  .chip.on{
+    background:var(--charcoal);border-color:var(--charcoal);color:#FFEFD2;
+    box-shadow:0 3px 9px rgba(41,37,33,.18);
+  }
+  .chip.on::before{content:"✓ ";color:var(--gold-2);font-weight:800}
+
+  /* ── 생성 버튼 ──────────────────────────── */
+  .gen-wrap{margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:800;border-radius:14px;cursor:pointer;
+    border:none;text-decoration:none;transition:transform .12s,box-shadow .18s,background .18s,filter .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn-primary{
+    width:100%;padding:17px 18px;font-size:16.5px;letter-spacing:-0.02em;
+    background:linear-gradient(180deg,var(--charcoal-2),var(--charcoal));
+    color:#FFEFCF;
+    box-shadow:0 10px 24px rgba(41,37,33,.24),inset 0 1px 0 rgba(255,255,255,.09);
+  }
+  .btn-primary:hover{filter:brightness(1.12);box-shadow:0 12px 28px rgba(41,37,33,.28)}
+  .btn-gold{
+    padding:13px 20px;font-size:14.5px;
+    background:linear-gradient(180deg,var(--gold-2),#A9822F);
+    color:#2A2115;
+    box-shadow:0 8px 20px rgba(176,138,62,.3),inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn-gold:hover{filter:brightness(1.06)}
+  .btn-ghost{
+    padding:13px 18px;font-size:14px;font-weight:700;
+    background:#FFFCF4;color:var(--charcoal);
+    border:1px solid var(--line);box-shadow:0 3px 10px rgba(74,58,26,.05);
+  }
+  .btn-ghost:hover{background:#FFF5E6;border-color:var(--gold-soft)}
+
+  /* ── 결과 ───────────────────────────────── */
+  .output{margin-top:22px;padding-top:22px;border-top:1px dashed var(--line)}
+  .out-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .out-head h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.02em}
+  .out-meta{font-size:11.5px;color:var(--muted);font-weight:600}
+  #promptOut{
+    width:100%;min-height:420px;max-height:72vh;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Droid Sans Mono",monospace;
+    font-size:12.3px;line-height:1.7;letter-spacing:0;
+    background:#2B2723;color:#F4E9D4;
+    border:1px solid #1F1C19;border-radius:14px;
+    padding:16px 15px;resize:vertical;
+    box-shadow:inset 0 2px 10px rgba(0,0,0,.28);
+  }
+  #promptOut:focus{outline:2px solid var(--gold);outline-offset:2px}
+  .out-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .out-actions .btn-gold{flex:1 1 190px}
+  .out-note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+
+  .howto{
+    margin:18px 0 0;padding:16px 18px 16px 18px;
+    background:#FFF7E9;border:1px solid var(--line);border-radius:14px;
+    list-style:none;counter-reset:how;
+  }
+  .howto li{
+    counter-increment:how;position:relative;
+    padding-left:30px;font-size:13.5px;color:var(--charcoal-soft);line-height:1.75;
+  }
+  .howto li+li{margin-top:6px}
+  .howto li::before{
+    content:counter(how);position:absolute;left:0;top:1px;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--gold);color:#FFF8E8;
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;
+  }
+  .howto b{color:var(--charcoal);font-weight:800}
+
+  /* ── 푸터 ───────────────────────────────── */
+  footer{
+    max-width:880px;margin:0 auto;padding:0 22px 54px;
+    text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8;
+  }
+  footer .shop{color:var(--gold);font-weight:800;letter-spacing:.02em}
+
+  /* ── 토스트 ─────────────────────────────── */
+  #toast{
+    position:fixed;left:50%;bottom:26px;z-index:80;
+    transform:translate(-50%,16px);
+    background:var(--charcoal);color:#FFEFD2;
+    padding:13px 22px;border-radius:999px;
+    font-size:14px;font-weight:700;white-space:nowrap;
+    box-shadow:0 14px 34px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+    border:1px solid rgba(255,239,210,.18);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast.bad{background:#8C3A2E;color:#FFF0E6}
+
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Saetbyeol Lighting · Blog Helper</p>
+  <h1>💡 샛별조명 블로그 글 자동 작성기</h1>
+  <p class="sub"><b>용산전자상가 20년 · 남양주 10년 · 30년</b> 베테랑 조명 전문가용</p>
+  <p class="sub2">현장 사진 5장과 질문 5개만 채우면, 네이버 블로그 시공 후기 프롬프트가 완성됩니다.</p>
+</header>
+
+<main>
+
+  <!-- ══ 접이식 촬영 지침 ══ -->
+  <section class="card guide">
+    <button class="guide-toggle" id="guideToggle" aria-expanded="false" aria-controls="guideBody">
+      <span>📸 현장 사진 5컷 촬영 지침</span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="guide-body" id="guideBody">
+      <div class="guide-inner">
+        <ol class="guide-list">
+          <li>
+            <span class="cut-no">1</span>
+            <div>
+              <p class="cut-t">시공 전 <em>BEFORE</em></p>
+              <p class="cut-d">불 켜진 상태 그대로, 방 전체가 보이게 넓게 한 장. 어둡고 답답했던 원래 모습이 있어야 '후'가 확실히 좋아 보입니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="cut-no">2</span>
+            <div>
+              <p class="cut-t">작업 중 <em>ING</em></p>
+              <p class="cut-d">타공·배선·보강목·점핑 작업 손길이 보이게. 손이나 공구가 함께 나오면 정직하고 믿음이 갑니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="cut-no">3</span>
+            <div>
+              <p class="cut-t">시공 후 <em>AFTER</em></p>
+              <p class="cut-d">모두 점등한 상태에서 시공 전과 같은 자리·같은 각도로. 비교가 되도록 꼭 같은 구도로 찍어 주세요.</p>
+            </div>
+          </li>
+          <li>
+            <span class="cut-no">4</span>
+            <div>
+              <p class="cut-t">제품·디테일</p>
+              <p class="cut-d">설치한 제품 정면 클로즈업, 마감이 깔끔한 모서리나 커버 부분. '일을 어떻게 하는지'가 보이는 컷입니다.</p>
+            </div>
+          </li>
+          <li>
+            <span class="cut-no">5</span>
+            <div>
+              <p class="cut-t">색온도·작동 비교</p>
+              <p class="cut-d">전구색(2700K)·주백색(4000K)·주광색(6500K) 차이, 또는 실링팬 돌아가는 모습·리모컨 조작 컷.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="guide-tip">💡 <b>촬영 팁</b> — 세로 사진이 블로그에서 크게 보입니다. 형광등은 끄고 찍어야 색이 정확하고, 손 떨림을 막으려면 벽에 팔을 붙이거나 두 손으로 잡아 주세요. 사진은 <b>찰칵 순서대로</b> 올리면 역할이 자동으로 지정됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 단계 1 ══ -->
+  <section class="card">
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <div>
+        <h2>현장 사진 선택 &amp; 역할 지정</h2>
+        <p>사진을 고르면 바로 미리보기가 뜨고, 역할은 올린 순서대로 자동 지정됩니다. 다르면 드롭다운에서 바꿔 주세요.</p>
+      </div>
+    </div>
+
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      <span class="dz-icon" aria-hidden="true">＋</span>
+      <span class="dz-main">사진 고르기</span>
+      <span class="dz-sub">여러 장을 한 번에 선택하거나, 여기로 끌어다 놓으세요</span>
+    </label>
+
+    <div class="photo-bar">
+      <span class="cnt" id="photoCount">사진 <span>0</span>장 · 역할 지정 <span>0</span>장</span>
+      <button type="button" class="link-btn" id="clearPhotos" hidden>모두 지우기</button>
+    </div>
+
+    <div class="photo-grid" id="photoGrid"></div>
+    <p class="photo-note">🔒 사진은 서버로 전송되지 않고, 이 브라우저 안에서만 미리보기로 쓰입니다. 창을 닫으면 사라집니다.</p>
+  </section>
+
+  <!-- ══ 단계 2 ══ -->
+  <section class="card">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <div>
+        <h2>5가지 시공 정보</h2>
+        <p>타이핑이 번거로우면 아래 <b>빠른 선택</b>을 누르세요. 누른 것은 입력칸에 그대로 들어가고, 다시 누르면 빠집니다.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="fl" for="f1"><span class="mini">1</span>지역 / 공간 <span class="ex">어디를 시공했나요?</span></label>
+      <input type="text" id="f1" placeholder="예: 남양주 다산동 아파트 거실">
+      <div class="chips" data-target="f1">
+        <button type="button" class="chip">남양주 다산동</button>
+        <button type="button" class="chip">남양주 수석동</button>
+        <button type="button" class="chip">남양주 별내동</button>
+        <button type="button" class="chip">구리시</button>
+        <button type="button" class="chip">남양주 화도읍</button>
+        <button type="button" class="chip">아파트</button>
+        <button type="button" class="chip">상가·매장</button>
+        <button type="button" class="chip">주택</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="fl" for="f2"><span class="mini">2</span>설치 품목 &amp; 색온도 <span class="ex">무엇을 달았나요?</span></label>
+      <input type="text" id="f2" placeholder="예: 실링팬 + 다운라이트 6개, 주백색(4000K)">
+      <div class="chips" data-target="f2">
+        <button type="button" class="chip">실링팬</button>
+        <button type="button" class="chip">다운라이트(매입등)</button>
+        <button type="button" class="chip">식탁등(펜던트)</button>
+        <button type="button" class="chip">거실등</button>
+        <button type="button" class="chip">T5 간접등</button>
+        <button type="button" class="chip">스위치·콘센트</button>
+        <button type="button" class="chip">전구색(2700K)</button>
+        <button type="button" class="chip">주백색(4000K)</button>
+        <button type="button" class="chip">주광색(6500K)</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="fl" for="f3"><span class="mini">3</span>고객의 처음 고민 <span class="ex">왜 부르셨나요?</span></label>
+      <input type="text" id="f3" placeholder="예: 거실이 어둡고 답답하다고 하셨어요">
+      <div class="chips" data-target="f3">
+        <button type="button" class="chip">집이 어둡고 답답함</button>
+        <button type="button" class="chip">실링팬 환기·인테리어</button>
+        <button type="button" class="chip">오래된 형광등 깜빡임</button>
+        <button type="button" class="chip">식탁 분위기 전환</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="fl" for="f4"><span class="mini">4</span>작업 중 신경 쓴 점 <span class="ex">어떻게 잘했나요?</span></label>
+      <input type="text" id="f4" placeholder="예: 천장 보강목 넣고 수평 레이저로 맞췄습니다">
+      <div class="chips" data-target="f4">
+        <button type="button" class="chip">천장 보강목 탄탄 시공</button>
+        <button type="button" class="chip">배선 깔끔 정리·점핑</button>
+        <button type="button" class="chip">수평 레이저 정밀 맞춤</button>
+        <button type="button" class="chip">욕실 방습 마감</button>
+        <button type="button" class="chip">기존 타공·커버 깔끔 마감</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="fl" for="f5"><span class="mini">5</span>사장님 한마디 <span class="opt">선택</span></label>
+      <textarea id="f5" placeholder="예: 다산동은 10년 넘게 다닌 동네라, 부르시면 당일이라도 달려갑니다. 형광등 하나 바꾸는 일도 편하게 전화 주세요."></textarea>
+      <p class="photo-note" style="margin-top:8px">비워 두면 이 항목은 프롬프트에서 빠집니다.</p>
+    </div>
+
+    <div style="margin-top:18px;text-align:right">
+      <button type="button" class="link-btn" id="clearInputs">입력 내용 지우기</button>
+    </div>
+  </section>
+
+  <!-- ══ 단계 3 ══ -->
+  <section class="card">
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <div>
+        <h2>블로그 글 생성 프롬프트 만들기</h2>
+        <p>사장님 가게 정보와 네이버 상위 노출 규칙이 모두 담긴 프롬프트를 만들어 드립니다. 복사해서 ChatGPT·Claude에 붙여넣기만 하세요.</p>
+      </div>
+    </div>
+
+    <div class="gen-wrap">
+      <button type="button" class="btn btn-primary" id="generateBtn">✨ 블로그 글 생성 프롬프트 만들기</button>
+    </div>
+
+    <div class="output" id="outputWrap" hidden>
+      <div class="out-head">
+        <h3>완성된 프롬프트</h3>
+        <span class="out-meta" id="promptMeta"></span>
+      </div>
+      <textarea id="promptOut" readonly spellcheck="false" aria-label="완성된 프롬프트"></textarea>
+
+      <div class="out-actions">
+        <button type="button" class="btn btn-gold" id="copyBtn">📋 프롬프트 복사하기</button>
+        <a class="btn btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a>
+        <a class="btn btn-ghost" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude 열기 ↗</a>
+      </div>
+
+      <ol class="howto">
+        <li>위 <b>복사 버튼</b> 누르기</li>
+        <li>ChatGPT 열어서 <b>사진과 함께 붙여넣기</b>(Ctrl+V)</li>
+        <li>나온 글 <b>네이버 블로그</b>에 올리기</li>
+      </ol>
+      <p class="out-note">프롬프트가 길면 검은 칸 안에서 위아래로 넘겨 보실 수 있습니다. 사진은 프롬프트에 담기지 않습니다. ChatGPT 창에 사진을 끌어다 놓거나 클립(📎) 버튼으로 함께 올려 주세요. 글은 그대로 올리기보다 사장님 말투로 한두 군데 손보시면 훨씬 자연스럽습니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><span class="shop">샛별조명</span> · 남양주 수석동 · 0507-1468-5089<br>
+  이 도구는 인터넷 없이 이 파일 하나로 작동합니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ─────────────────────────────────────────
+     기본 데이터
+  ───────────────────────────────────────── */
+  var ROLES = ["시공 전(BEFORE)", "작업 중(ING)", "시공 후(AFTER)", "제품·디테일", "색온도·작동"];
+
+  var ROLE_CAPTION = {
+    "시공 전(BEFORE)": "어둡고 오래된 원래 모습",
+    "작업 중(ING)": "타공·배선·보강목 등 작업 중인 모습",
+    "시공 후(AFTER)": "점등 후 환해진 공간",
+    "제품·디테일": "제품 클로즈업과 마감 디테일",
+    "색온도·작동": "색온도 차이·작동 비교"
+  };
+
+  var photos = [];   // { id, name, url, role }
+  var uid = 0;
+  var lastPrompt = "";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var photoInput = $("photoInput");
+  var photoGrid  = $("photoGrid");
+  var photoCount = $("photoCount");
+  var clearBtn   = $("clearPhotos");
+  var dropzone   = $("dropzone");
+
+  /* ─────────────────────────────────────────
+     토스트
+  ───────────────────────────────────────── */
+  var toastEl = $("toast");
+  var toastTimer = null;
+  function toast(msg, bad){
+    toastEl.textContent = msg;
+    toastEl.classList.toggle("bad", !!bad);
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ─────────────────────────────────────────
+     접이식 촬영 지침
+  ───────────────────────────────────────── */
+  var guideToggle = $("guideToggle");
+  var guideBody = $("guideBody");
+  guideToggle.addEventListener("click", function(){
+    var open = guideBody.classList.toggle("open");
+    guideToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  /* ─────────────────────────────────────────
+     단계 1 — 사진
+  ───────────────────────────────────────── */
+  function roleCounts(){
+    var c = {};
+    photos.forEach(function(p){ c[p.role] = (c[p.role] || 0) + 1; });
+    return c;
+  }
+
+  function addFiles(fileList){
+    var added = 0, skipped = 0, full = false;
+    Array.prototype.forEach.call(fileList, function(file){
+      if(!file || !/^image\//.test(file.type)){ skipped++; return; }
+      if(photos.length >= 20){ full = true; return; }
+      var idx = photos.length;
+      photos.push({
+        id: "p" + (++uid),
+        name: file.name || ("사진 " + (idx + 1)),
+        url: URL.createObjectURL(file),
+        // 5장까지는 촬영 순서대로, 그 뒤 사진은 '제품·디테일'로 두고 사장님이 확인
+        role: idx < ROLES.length ? ROLES[idx] : "제품·디테일"
+      });
+      added++;
+    });
+    renderPhotos();
+    if(added && photos.length > ROLES.length){
+      toast("사진 " + added + "장이 추가됐습니다 · 5장이 넘는 사진은 '제품·디테일'로 지정했으니 역할을 확인해 주세요");
+    }else if(added){
+      toast("사진 " + added + "장이 추가됐습니다");
+    }else if(skipped){
+      toast("사진 파일만 올릴 수 있습니다", true);
+    }else if(full){
+      toast("사진은 20장까지만 올릴 수 있습니다", true);
+    }
+    return added;
+  }
+
+  function renderPhotos(){
+    photoGrid.textContent = "";
+    var counts = roleCounts();
+    var seen = {};
+    var assigned = 0;
+
+    photos.forEach(function(p, i){
+      var wrap = document.createElement("div");
+      wrap.className = "ph";
+
+      var img = document.createElement("img");
+      img.src = p.url;
+      img.alt = (i + 1) + "번 사진";
+      img.loading = "lazy";
+      wrap.appendChild(img);
+
+      var idx = document.createElement("span");
+      idx.className = "ph-idx";
+      idx.textContent = (i + 1) + "컷";
+      wrap.appendChild(idx);
+
+      var rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "ph-rm";
+      rm.setAttribute("aria-label", (i + 1) + "번 사진 빼기");
+      rm.textContent = "✕";
+      rm.addEventListener("click", function(){
+        URL.revokeObjectURL(p.url);
+        photos = photos.filter(function(x){ return x.id !== p.id; });
+        renderPhotos();
+      });
+      wrap.appendChild(rm);
+
+      var body = document.createElement("div");
+      body.className = "ph-body";
+
+      var sel = document.createElement("select");
+      sel.className = "ph-role";
+      sel.setAttribute("aria-label", (i + 1) + "번 사진 역할");
+      ROLES.forEach(function(r, ri){
+        var o = document.createElement("option");
+        o.value = r;
+        o.textContent = r;
+        if(r === p.role) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.dataset.r = String(ROLES.indexOf(p.role));
+      sel.addEventListener("change", function(){
+        p.role = sel.value;
+        sel.dataset.r = String(ROLES.indexOf(p.role));
+        refreshCounts();
+      });
+      body.appendChild(sel);
+      wrap.appendChild(body);
+
+      photoGrid.appendChild(wrap);
+      if(p.role) assigned++;
+      seen[p.role] = (seen[p.role] || 0) + 1;
+    });
+
+    clearBtn.hidden = photos.length === 0;
+    photoCount.innerHTML = "사진 <span>" + photos.length + "</span>장 · 역할 지정 <span>" + assigned + "</span>장";
+    if(photos.length === 0) photoCount.innerHTML = "사진 <span>0</span>장 · 역할 지정 <span>0</span>장";
+  }
+
+  function refreshCounts(){
+    var assigned = photos.filter(function(p){ return !!p.role; }).length;
+    photoCount.innerHTML = "사진 <span>" + photos.length + "</span>장 · 역할 지정 <span>" + assigned + "</span>장";
+  }
+
+  photoInput.addEventListener("change", function(){
+    addFiles(photoInput.files);
+    photoInput.value = "";
+  });
+
+  clearBtn.addEventListener("click", function(){
+    if(!photos.length) return;
+    if(!confirm("올린 사진 " + photos.length + "장을 모두 지울까요?")) return;
+    photos.forEach(function(p){ URL.revokeObjectURL(p.url); });
+    photos = [];
+    renderPhotos();
+    toast("사진을 모두 지웠습니다");
+  });
+
+  /* 끌어다 놓기 */
+  ["dragenter", "dragover"].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){
+      e.preventDefault(); e.stopPropagation();
+      dropzone.classList.add("over");
+    });
+  });
+  ["dragleave", "drop"].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){
+      e.preventDefault(); e.stopPropagation();
+      dropzone.classList.remove("over");
+    });
+  });
+  dropzone.addEventListener("drop", function(e){
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+      addFiles(e.dataTransfer.files);
+    }
+  });
+  // 페이지 밖으로 파일을 떨어뜨렸을 때 브라우저가 사진을 여는 것 방지
+  window.addEventListener("dragover", function(e){ e.preventDefault(); });
+  window.addEventListener("drop", function(e){ e.preventDefault(); });
+
+  /* ─────────────────────────────────────────
+     단계 2 — 칩 & 저장
+  ───────────────────────────────────────── */
+  var FIELDS = ["f1", "f2", "f3", "f4", "f5"];
+  var STORE_KEY = "saetbyeol_blog_helper_v1";
+
+  function tokens(v){
+    return v.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  function syncChips(targetId){
+    var el = $(targetId);
+    var list = tokens(el.value);
+    var group = document.querySelector('.chips[data-target="' + targetId + '"]');
+    if(!group) return;
+    Array.prototype.forEach.call(group.querySelectorAll(".chip"), function(chip){
+      var label = chip.textContent.replace(/^✓\s*/, "").trim();
+      chip.classList.toggle("on", list.indexOf(label) !== -1);
+    });
+  }
+
+  document.querySelectorAll(".chips").forEach(function(group){
+    var targetId = group.getAttribute("data-target");
+    group.addEventListener("click", function(e){
+      var chip = e.target.closest(".chip");
+      if(!chip) return;
+      var el = $(targetId);
+      var label = chip.textContent.replace(/^✓\s*/, "").trim();
+      var list = tokens(el.value);
+      var at = list.indexOf(label);
+      if(at === -1){ list.push(label); } else { list.splice(at, 1); }
+      el.value = list.join(", ");
+      syncChips(targetId);
+      saveFields();
+      el.focus({ preventScroll: true });
+    });
+  });
+
+  FIELDS.forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      syncChips(id);
+      saveFields();
+    });
+  });
+
+  function saveFields(){
+    try{
+      var data = {};
+      FIELDS.forEach(function(id){ data[id] = $(id).value; });
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }catch(err){ /* 파일 모드·사생활 보호 모드에서는 저장하지 않음 */ }
+  }
+
+  function restoreFields(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      FIELDS.forEach(function(id){
+        if(typeof data[id] === "string"){ $(id).value = data[id]; }
+      });
+      FIELDS.forEach(syncChips);
+    }catch(err){ /* 무시 */ }
+  }
+
+  $("clearInputs").addEventListener("click", function(){
+    var hasAny = FIELDS.some(function(id){ return $(id).value.trim() !== ""; });
+    if(!hasAny){ toast("지울 입력 내용이 없습니다"); return; }
+    if(!confirm("입력한 5가지 내용을 모두 지울까요?")) return;
+    FIELDS.forEach(function(id){ $(id).value = ""; syncChips(id); });
+    saveFields();
+    toast("입력 내용을 지웠습니다");
+  });
+
+  /* ─────────────────────────────────────────
+     단계 3 — 프롬프트 생성
+  ───────────────────────────────────────── */
+  function val(id){ return $(id).value.trim().replace(/\s+/g, " "); }
+
+  function emptyNote(){
+    return "(적지 않음 — 사진과 다른 항목으로 자연스럽게 채워 주세요)";
+  }
+
+  function photoLabel(p, counts){
+    if(counts[p.role] > 1){
+      var sameRole = photos.filter(function(x){ return x.role === p.role; });
+      var n = sameRole.indexOf(p) + 1;
+      return p.role + " " + n + "번째";
+    }
+    return p.role;
+  }
+
+  function buildPrompt(){
+    var region = val("f1"), items = val("f2"), worry = val("f3"), care = val("f4"), note = val("f5");
+    var counts = roleCounts();
+    var L = [];
+
+    L.push("[샛별조명 네이버 블로그 시공 후기 작성 요청]");
+    L.push("");
+    L.push("저는 경기도 남양주에서 30년째 조명을 하고 있는 '샛별조명' 사장님입니다.");
+    L.push("아래 내용을 바탕으로 네이버 블로그에 올릴 시공 후기 글을 써 주세요.");
+    L.push("");
+
+    L.push("■ 우리 가게 정보 (사실 그대로 반영해 주세요)");
+    L.push("- 상호: 샛별조명 (네이버 플레이스 이름: 샛별전기조명)");
+    L.push("- 위치: 경기도 남양주시 수석동 (강변북로661번길 3) — 다산동·별내동·구리에서 가까움");
+    L.push("- 경력: 용산전자상가에서 20년, 남양주 동네에서 10년. 조명 하나만 30년 해온 베테랑입니다");
+    L.push("- 하는 일: LED 조명 교체, 다운라이트(매입등), 실링팬, 식탁등(펜던트), 거실등, T5 간접등, 스위치·콘센트 시공");
+    L.push("- 전화: 0507-1468-5089");
+    L.push("- 당근마켓 비즈프로필 '샛별조명' 운영 중 (사업자 인증 완료)");
+    L.push("- 무료 주차 가능, 남양주 지역화폐(남양주페이) 사용 가능");
+    L.push("");
+
+    L.push("■ 네이버 상위 노출 글쓰기 규칙");
+    L.push("1. 제목은 3가지 안을 제안해 주세요. 세 안 모두 '지역 + 품목 + 고객 고민 해결' 구조로, 25자 안팎이면 좋습니다.");
+    L.push("   (예: 남양주 수석동 실링팬 설치, 여름 환기 고민 한 번에 해결)");
+    L.push("2. 본문은 이 순서로 써 주세요: 인사(첫인사 + 오늘 작업 소개) → 시공 전(고객 상황과 고민) → 시공 과정(어떻게 했는지) → 시공 후(달라진 점) → 상담 안내(전화·주차·지역화폐).");
+    L.push("3. 모바일에서 읽기 좋게 2~3줄마다 줄을 바꾸고, 한 문단은 2~3문장으로 짧게 써 주세요. 이모지는 꼭 필요한 곳에만 2~3개.");
+    L.push("4. 사진은 아래 순서대로 본문에 [여기에 OO 사진 삽입]이라고 표시해 주시고, 그 아래에 사진을 설명하는 캡션을 한 줄씩 붙여 주세요.");
+    L.push("5. 해시태그는 10개. 지역명(남양주, 수석동, 다산동, 별내동, 구리 등) + 품목 + 고객 고민 키워드를 섞어 주세요.");
+    L.push("6. 사실만 써 주세요. 실제로 하지 않은 공사, 확인되지 않은 가격·브랜드·성능은 쓰지 마세요. 가격은 \"현장 상태에 따라 다르니 전화로 문의\" 정도로만 남겨 주세요.");
+    L.push("7. 말투는 사장님이 직접 쓴 것처럼 담백하고 정중한 존댓말. 광고 문구처럼 과장하지 말고, 옆집 이웃에게 설명하듯 써 주세요.");
+    L.push("8. 마지막 상담 안내에 전화번호 0507-1468-5089, 무료 주차, 남양주 지역화폐 사용 가능을 자연스럽게 꼭 넣어 주세요.");
+    L.push("9. 모르는 내용은 지어내지 말고, 사진으로 확인이 필요한 부분은 [확인 필요]라고 표시해 주세요.");
+    L.push("10. 본문에는 마크다운 기호(**굵게**, ## 소제목)를 쓰지 말고, 네이버 스마트에디터에 그대로 붙여넣어도 깔끔한 평문으로 써 주세요.");
+    L.push("");
+
+    L.push("■ 이번 시공 정보 (제가 답한 내용)");
+    L.push("① 지역·공간: " + (region || emptyNote()));
+    L.push("② 설치 품목·색온도: " + (items || emptyNote()));
+    L.push("③ 고객의 처음 고민: " + (worry || emptyNote()));
+    L.push("④ 작업 중 신경 쓴 점: " + (care || emptyNote()));
+    if(note){
+      L.push("⑤ 사장님 한마디(내 말투 그대로 살려 주세요): " + note);
+    }else{
+      L.push("⑤ 사장님 한마디: (없음 — 이 항목은 넣지 마세요)");
+    }
+    L.push("");
+
+    if(photos.length){
+      L.push("■ 사진 구성 (총 " + photos.length + "장, 제가 올린 순서 그대로입니다)");
+      L.push("각 사진이 들어갈 자리에 아래 표시를 그대로 넣고, 표시 옆 괄호 내용을 참고해 캡션을 붙여 주세요.");
+      photos.forEach(function(p, i){
+        L.push((i + 1) + ". " + photoLabel(p, counts) + " → [여기에 " + p.role + " 사진 삽입]  (" + ROLE_CAPTION[p.role] + ")");
+      });
+    }else{
+      L.push("■ 사진 구성");
+      L.push("사진은 따로 없습니다. 본문에 사진이 들어갈 자리를 [여기에 시공 전 사진 삽입]처럼 표시만 해 주세요.");
+    }
+    L.push("");
+
+    L.push("■ 출력 형식");
+    L.push("아래 순서로 정리해 주세요.");
+    L.push("[제목 3안]");
+    L.push("1) ...");
+    L.push("2) ...");
+    L.push("3) ...");
+    L.push("");
+    L.push("[본문]");
+    L.push("(위 구조대로, 사진 삽입 표시와 캡션 포함)");
+    L.push("");
+    L.push("[해시태그 10개]");
+    L.push("#... #...");
+    L.push("");
+    L.push("[발행 전 사장님 확인 3가지]");
+    L.push("- 사진과 글 내용이 어긋난 곳은 없는지");
+    L.push("- 실제로 하지 않은 시공이 들어가 있지 않은지");
+    L.push("- 전화번호·주차·지역화폐 안내가 맞는지");
+    L.push("");
+    L.push("그럼 잘 부탁드립니다. 남양주 이웃들이 읽고 \"여기다 맡기면 되겠다\" 싶게 써 주세요.");
+
+    return L.join("\n");
+  }
+
+  function updateMeta(){
+    var chars = lastPrompt.length;
+    var lines = lastPrompt.split("\n").length;
+    $("promptMeta").textContent = "사진 " + photos.length + "장 · " + lines + "줄 · " + chars.toLocaleString("ko-KR") + "자";
+  }
+
+  $("generateBtn").addEventListener("click", function(){
+    var filled = FIELDS.filter(function(id){ return $(id).value.trim() !== ""; }).length;
+    lastPrompt = buildPrompt();
+    $("promptOut").value = lastPrompt;
+    $("outputWrap").hidden = false;
+    updateMeta();
+    $("outputWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    if(!photos.length && filled <= 1){
+      toast("사진과 답변이 거의 비어 있어요 — 한두 개만 채우면 훨씬 좋아집니다");
+    }else{
+      toast("프롬프트가 완성됐습니다 ✨");
+    }
+  });
+
+  /* 복사 */
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = $("promptOut").value || lastPrompt;
+    if(!text){ toast("먼저 프롬프트를 만들어 주세요", true); return; }
+    if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast("복사 완료! ChatGPT에 붙여넣으세요 📋");
+      }).catch(function(){
+        if(legacyCopy(text)) toast("복사 완료! ChatGPT에 붙여넣으세요 📋");
+        else toast("복사가 안 됐습니다. 프롬프트를 길게 눌러 직접 복사해 주세요", true);
+      });
+    }else{
+      if(legacyCopy(text)) toast("복사 완료! ChatGPT에 붙여넣으세요 📋");
+      else toast("복사가 안 됐습니다. 프롬프트를 길게 눌러 직접 복사해 주세요", true);
+    }
+  });
+
+  /* ─────────────────────────────────────────
+     시작
+  ───────────────────────────────────────── */
+  restoreFields();
+  renderPhotos();
+})();
+</script>
+</body>
+</html>
