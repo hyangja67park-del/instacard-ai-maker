@@ -1768,7 +1768,7 @@
     var found = [];
     var urls = text.match(/(https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+\.(com|co\.kr|kr|net|shop|store)(\/[^\s]*)?)/gi);
     if(urls){ urls.forEach(function(u){ if(found.indexOf(u) === -1) found.push(u); }); }
-    ["크몽", "인스타그램", "인스타", "유튜브", "스마트스토어", "네이버블로그", "블로그 주소", "홈페이지 주소"].forEach(function(w){
+    ["크몽", "인스타그램", "인스타", "유튜브", "스마트스토어", "홈페이지", "블로그", "카카오채널"].forEach(function(w){
       if(text.indexOf(w) > -1 && found.indexOf(w) === -1) found.push(w);
     });
     return found;
@@ -2092,6 +2092,7 @@
   var cropCtx = cropCanvas ? cropCanvas.getContext("2d") : null;
   var cropImg = null;
   var cropPhotoId = "";
+  var cropUserPicked = false;
   var cropZoom = 1;
   var cropOff = { x: 0, y: 0 };
   var dragState = null;
@@ -2168,7 +2169,8 @@
     });
 
     var exists = photos.some(function(p){ return p.id === cropPhotoId; });
-    var next = exists ? cropPhotoId : pickDefaultPhotoId();
+    var next = (!cropUserPicked || !exists) ? pickDefaultPhotoId() : cropPhotoId;
+    if(!exists) cropUserPicked = false;
     var changed = next !== cropPhotoId;
     sel.value = next;
     cropPhotoId = next;
@@ -2180,6 +2182,7 @@
   if(cropPick){
     cropPick.addEventListener("change", function(){
       cropPhotoId = cropPick.value;
+      cropUserPicked = true;
       cropZoom = 1;
       $("cropZoom").value = "1";
       cropOff = { x: 0, y: 0 };
