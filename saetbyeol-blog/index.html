@@ -1634,6 +1634,7 @@
   ═════════════════════════════════════════ */
   var TABS = ["blog", "place", "danggeun"];
   var DRAFT_FIELDS = ["blogTitle", "blogBody", "blogTags", "placeTitle", "placeBody", "dangBody"];
+  var lastAlts = [];
   var DRAFT_KEY = "saetbyeol_3ch_drafts_v1";
   var CHECK_KEY = "saetbyeol_3ch_checks_v1";
   var FIELD_CHANNEL = {
@@ -1765,7 +1766,7 @@
     }else if(found.length){
       warn.hidden = false; ok.hidden = true;
       warn.innerHTML = "⚠️ <b>외부 링크로 보일 수 있는 표현이 있습니다: " + escapeHtml(found.join(", ")) +
-        "</b><br>당근 소식 본문에 다른 플랫폼 링크를 넣으면 손님을 밖으로 보내는 글로 보여 제재 대상이 될 수 있습니다. 지워 주세요.";
+        ".</b><br>당근 소식 본문에 다른 플랫폼 링크를 넣으면 손님을 밖으로 보내는 글로 보여 제재 대상이 될 수 있습니다. 지워 주세요.";
     }else{
       warn.hidden = true; ok.hidden = false;
     }
@@ -1816,6 +1817,7 @@
     try{
       var d = {};
       DRAFT_FIELDS.forEach(function(id){ d[id] = $(id).value; });
+      d.__alts = lastAlts;
       localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
     }catch(err){ /* 무시 */ }
   }
@@ -1832,6 +1834,7 @@
           if(d[id].trim()) any = true;
         }
       });
+      if(d.__alts && d.__alts.length){ renderAlts(d.__alts); }
       return any;
     }catch(err){ return false; }
   }
@@ -2024,7 +2027,8 @@
   function renderAlts(alts){
     var box = $("blogTitleAlts");
     box.textContent = "";
-    if(!alts || !alts.length){ box.hidden = true; return; }
+    lastAlts = (alts || []).slice(0, 3);
+    if(!lastAlts.length){ box.hidden = true; return; }
     var lb = document.createElement("span");
     lb.className = "alt-lb";
     lb.textContent = "다른 제목안";
