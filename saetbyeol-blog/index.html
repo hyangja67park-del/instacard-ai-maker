@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1b2d">
-<title>샛별조명 블로그 글 자동 작성기</title>
-<meta name="description" content="현장 사진 5장과 질문 5개만 채우면 네이버 블로그 시공 후기 프롬프트가 완성됩니다. 샛별조명 사장님을 위한 블로그 글 자동 작성기.">
+<title>샛별조명 블로그·플레이스·당근 3종 생성기</title>
+<meta name="description" content="현장 사진 5장과 질문 5개만 채우면 네이버 블로그·플레이스 새소식·당근 비즈프로필 소식 3종이 한 번에 만들어집니다. 채널별 글자수 확인, 1:1 사진 자르기, 복사·발행 체크까지. 샛별조명 사장님을 위한 콘텐츠 도구.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b2d'/%3E%3Cpath d='M16 7a6 6 0 0 0-3.6 10.8c.5.4.8.9.9 1.5l.2 1.2h5l.2-1.2c.1-.6.4-1.1.9-1.5A6 6 0 0 0 16 7Z' fill='none' stroke='%23d4b475' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M13.8 23.4h4.4' stroke='%23d4b475' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-  /* ── 샛별조명 블로그 작성기 · AI Product Studio 브랜드 스타일
+  /* ── 샛별조명 콘텐츠 작성기 · AI Product Studio 브랜드 스타일
         Deep Navy #0f1b2d · Ivory #faf8f3 · Champagne Gold #d4b475 ── */
   :root{
     --navy:#0f1b2d;
@@ -27,6 +27,7 @@
     --muted:#6e7987;
     --muted-2:#8b95a2;
     --red:#a33a2f;
+    --green:#3f6b46;
     --radius:20px;
     --shadow:0 1px 2px rgba(15,27,45,.04), 0 10px 30px -18px rgba(15,27,45,.35);
     --shadow-lg:0 24px 60px -34px rgba(15,27,45,.7);
@@ -311,7 +312,7 @@
   .out-head h3{font-size:17px;font-weight:750;letter-spacing:-.02em}
   .out-meta{font-size:11.5px;color:var(--muted);font-weight:600}
   #promptOut{
-    width:100%;min-height:400px;max-height:72vh;
+    width:100%;min-height:300px;max-height:60vh;
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Droid Sans Mono",monospace;
     font-size:12.2px;line-height:1.7;letter-spacing:0;
     background:var(--navy);color:#e6e0d4;
@@ -340,6 +341,204 @@
     font-size:11px;font-weight:800;display:grid;place-items:center;
   }
   .howto b{color:var(--ink);font-weight:650}
+
+  /* ══ 3종 스튜디오 ═════════════════════════ */
+  .flow-step{margin-top:24px;padding-top:24px;border-top:1px solid #f0eadc}
+  .flow-step.first{margin-top:0;padding-top:0;border-top:0}
+  .flow-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+  .flow-head h3{font-size:16px;font-weight:750;letter-spacing:-.02em}
+  .flow-no{
+    width:24px;height:24px;flex:none;border-radius:50%;background:var(--navy);color:var(--gold);
+    display:grid;place-items:center;font-size:12px;font-weight:800;
+  }
+  .flow-head .out-meta{margin-left:auto}
+  .flow-desc{font-size:12.5px;color:var(--muted);line-height:1.68;margin-bottom:10px}
+  .flow-desc b{color:var(--body);font-weight:650}
+
+  .prompt-peek{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fdfbf5;overflow:hidden}
+  .prompt-peek summary{
+    cursor:pointer;padding:11px 14px;font-size:12.5px;font-weight:650;color:var(--body);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .prompt-peek summary::-webkit-details-marker{display:none}
+  .prompt-peek summary::after{content:"▾";color:var(--gold-2);font-size:12px;flex:none}
+  .prompt-peek[open] summary::after{content:"▴"}
+  .prompt-peek #promptOut{margin:0 12px 8px;width:calc(100% - 24px);border-radius:10px}
+  .prompt-peek .prompt-copy-row{margin:0 12px 12px;display:flex;justify-content:flex-end}
+  .chPrompt{
+    margin:0 12px 8px;width:calc(100% - 24px);min-height:170px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Droid Sans Mono",monospace;
+    font-size:11.6px;line-height:1.65;letter-spacing:0;
+    background:#fbf8f1;color:#3d4757;border:1px solid var(--line);border-radius:10px;
+    padding:12px;resize:vertical;
+  }
+  .chPrompt:focus{outline:2px solid var(--gold-soft);border-color:var(--gold-2)}
+
+  #aiPaste{min-height:112px;font-size:13px}
+  .split-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .split-row .btn{flex:1 1 200px}
+
+  /* 탭 */
+  .tabs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;
+    background:#f3eee2;border:1px solid var(--line);border-radius:14px;margin:4px 0 0;
+  }
+  .tab-btn{
+    appearance:none;-webkit-appearance:none;border:0;background:none;border-radius:10px;
+    padding:9px 6px 8px;font:inherit;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.2;
+    transition:background .15s,color .15s,box-shadow .18s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tab-btn:hover{color:var(--navy)}
+  .tab-btn[aria-selected="true"]{
+    background:var(--paper);color:var(--navy);
+    box-shadow:0 2px 9px -5px rgba(15,27,45,.45),inset 0 0 0 1px var(--line);
+  }
+  .tb-name{font-size:13.5px;font-weight:750;letter-spacing:-.01em;white-space:nowrap}
+  .tab-state{
+    font-size:9.5px;font-weight:800;letter-spacing:.02em;
+    padding:1px 6px;border-radius:99px;background:#e9e3d5;color:#7b7364;white-space:nowrap;
+  }
+  .tab-state[data-state="ok"]{background:#e4efe1;color:#3f6b46}
+  .tab-state[data-state="check"]{background:#f7e8c2;color:#8a5f0c}
+
+  .tabpanel{padding:18px 2px 0;animation:panelIn .18s ease}
+  @keyframes panelIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+  .specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .spec{
+    font-size:11.5px;font-weight:650;color:#6b4f15;background:var(--gold-soft);
+    border:1px solid #e6d8b8;border-radius:999px;padding:4px 9px;line-height:1.3;
+  }
+  .spec.gray{color:var(--muted);background:#f6f2e9;border-color:var(--line)}
+
+  .field-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .field-row .fl{margin-bottom:0}
+  .count{
+    font-size:11.5px;font-weight:700;color:var(--muted);
+    font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;
+  }
+  .count.ok{color:var(--green)}
+  .count.low{color:#a8761b}
+  .count.over{color:var(--red)}
+  .meter{height:4px;border-radius:99px;background:#efe7d8;overflow:hidden;margin-top:7px}
+  .meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--gold-2);transition:width .12s}
+  .meter.ok i{background:#5c8a5f}
+  .meter.low i{background:#c99a33}
+  .meter.over i{background:#b8564a}
+  .limit{
+    display:flex;gap:6px;align-items:flex-start;margin-top:7px;
+    font-size:11.5px;line-height:1.5;color:var(--red);font-weight:650;
+  }
+
+  #blogBody{min-height:330px}
+  #placeBody{min-height:210px}
+  #dangBody{min-height:132px}
+
+  .alts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  .alts .alt-lb{font-size:11px;font-weight:700;color:var(--muted-2)}
+  .alt-btn{
+    font:inherit;font-size:11.5px;font-weight:600;color:var(--body);
+    border:1px dashed var(--line-strong);background:#fff;border-radius:8px;
+    padding:5px 9px;line-height:1.35;text-align:left;max-width:100%;
+  }
+  .alt-btn:hover{border-color:var(--gold-2);color:var(--ink);background:#fffaf0}
+
+  .photo-hint{
+    display:flex;gap:12px;align-items:center;margin-top:14px;padding:11px 12px;
+    border:1px solid var(--line);border-radius:12px;background:#fff;
+  }
+  .photo-hint img{width:56px;height:56px;object-fit:cover;border-radius:9px;flex:none;background:#f3efe6}
+  .photo-hint .ph-title{font-size:12.5px;font-weight:750;color:var(--ink)}
+  .photo-hint .ph-desc{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+
+  .checkline{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;
+    padding:7px 10px;border-radius:9px;background:#fdfbf5;border:1px solid var(--line);
+    font-size:11.5px;font-weight:650;color:var(--muted);
+  }
+  .pill-ok,.pill-no{
+    display:inline-flex;align-items:center;gap:4px;border-radius:99px;
+    padding:2px 8px;font-size:11px;font-weight:750;
+  }
+  .pill-ok{background:#e4efe1;color:#35603c;border:1px solid #cfe0ca}
+  .pill-no{background:#f6eee1;color:#8a6a38;border:1px solid #e7d8bd}
+
+  .warnbox{
+    margin-top:9px;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.58;
+    border:1px solid #e8c9c2;background:#fdf1ee;color:#8a3428;
+  }
+  .warnbox b{font-weight:750}
+  .infobox{
+    margin-top:9px;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.58;
+    border:1px solid #d9e3d5;background:#f3f8f1;color:#3d5535;
+  }
+  .infobox b{font-weight:750}
+
+  /* 발행 체크리스트 */
+  .publish{
+    margin-top:18px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;
+    background:#fdfbf5;transition:border-color .2s,background .2s;
+  }
+  .publish.complete{border-color:#cfdcc8;background:#f6faf4}
+  .publish-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .publish-head h4{font-size:13px;font-weight:750;letter-spacing:-.01em}
+  .publish-head .pct{
+    font-size:11.5px;font-weight:800;color:var(--gold-deep);
+    font-variant-numeric:tabular-nums;background:var(--gold-soft);
+    border-radius:99px;padding:2px 9px;
+  }
+  .publish.complete .pct{background:#e4efe1;color:#35603c}
+  .chk{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1px}
+  .chk li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12.5px;color:var(--body);min-width:0}
+  .chk label{display:flex;align-items:center;gap:9px;cursor:pointer;flex:1;min-width:0;line-height:1.45}
+  .chk input{
+    appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;
+    border:1.5px solid var(--line-strong);border-radius:5px;background:#fff;
+    position:relative;cursor:pointer;transition:background .12s,border-color .12s;margin:0;
+  }
+  .chk input:checked{background:var(--navy);border-color:var(--navy)}
+  .chk input:checked::after{
+    content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+    color:var(--gold);font-size:11px;font-weight:800;
+  }
+  .chk input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .chk li.done label{color:var(--muted-2);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+  .open-link{
+    font-size:11.5px;font-weight:750;color:var(--gold-deep);text-decoration:underline;
+    text-underline-offset:2px;white-space:nowrap;flex:none;
+  }
+  .open-link:hover{color:var(--navy)}
+  .publish .btn-text{margin-top:4px;padding:4px 0}
+
+  /* 1:1 크롭 */
+  .crop{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fdfbf5}
+  .crop-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:11px}
+  .crop-head h4{font-size:13px;font-weight:750;letter-spacing:-.01em}
+  .select{
+    font:inherit;font-size:12px;font-weight:650;color:var(--body);max-width:200px;
+    padding:7px 26px 7px 10px;border-radius:9px;border:1px solid var(--line);
+    background-color:#fffdf8;appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c8a45c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;background-size:10px 6px;
+    cursor:pointer;text-overflow:ellipsis;
+  }
+  .select:focus{outline:none;border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(212,180,117,.2)}
+  .crop-stage{
+    position:relative;max-width:340px;margin:0 auto;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);touch-action:none;
+    background:repeating-conic-gradient(#efe8d9 0% 25%, #faf6ec 0% 50%) 50% / 18px 18px;
+  }
+  .crop-stage canvas{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}
+  .crop-stage canvas:active{cursor:grabbing}
+  .crop-empty{
+    text-align:center;font-size:12px;color:var(--muted);line-height:1.6;
+    padding:26px 16px;border:1px dashed var(--line-strong);border-radius:12px;background:#fffdf8;
+  }
+  .crop-tools{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:11px}
+  .crop-tools label{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;color:var(--body)}
+  input[type="range"]{width:112px;accent-color:var(--gold-2);cursor:pointer}
 
   /* ── 푸터 ───────────────────────────────── */
   footer{
@@ -405,10 +604,18 @@
     .out-actions .btn{width:100%}
     .out-actions .btn-gold{flex:1 1 100%}
     input[type="text"],textarea{font-size:16px}
-    #promptOut{font-size:11.8px;min-height:340px}
+    #promptOut{font-size:11.8px;min-height:260px}
     .guide-toggle{padding:16px 14px;font-size:14.5px}
     .guide-list{padding:16px 14px 4px}
     .guide-tip{margin:4px 14px 16px}
+    .tb-name{font-size:12px}
+    .tab-btn{padding:9px 3px 8px}
+    .tab-state{font-size:9px;padding:1px 5px}
+    .crop-stage{max-width:290px}
+    .crop-tools .btn{flex:1 1 auto}
+    .count{font-size:11px}
+    .chk li{font-size:12px}
+    .select{max-width:150px;font-size:11.5px}
   }
 </style>
 </head>
@@ -421,7 +628,7 @@
     </span>
     <span class="brand-text">
       <strong>샛별조명</strong>
-      <span>블로그 글 자동 작성기</span>
+      <span>블로그 · 플레이스 · 당근 3종 생성기</span>
     </span>
   </div>
   <div class="top-actions">
@@ -435,13 +642,14 @@
   <!-- ══ 히어로 ══ -->
   <section class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Saetbyeol Lighting · Blog Helper</p>
-      <h1>현장 사진 5장과 질문 5개면,<br><em>네이버 블로그 후기</em>가 완성됩니다.</h1>
-      <p class="lede">용산전자상가 20년 · 남양주 10년, 조명 하나만 30년 해온 <b>사장님을 위한 도구</b>입니다. 답을 채우면 가게 정보와 네이버 상위 노출 규칙이 담긴 프롬프트가 만들어집니다.</p>
+      <p class="eyebrow">Saetbyeol Lighting · 3-Channel Content</p>
+      <h1>사진 5장과 질문 5개면,<br><em>블로그·플레이스·당근</em>이 한 번에.</h1>
+      <p class="lede">용산전자상가 20년 · 남양주 10년, 조명 하나만 30년 해온 <b>사장님을 위한 도구</b>입니다. 한 번 입력하면 세 채널에 맞는 글을 <b>동시에</b> 만들어 드리고, 채널별 글자수·사진 규격을 확인해 바로 붙여넣을 수 있게 정리합니다.</p>
       <ol class="steps">
         <li><span class="num">1</span><span class="step-text"><b>사진 5컷 올리기</b>BEFORE · ING · AFTER</span></li>
         <li><span class="num">2</span><span class="step-text"><b>5가지 정보 채우기</b>누르면 바로 들어갑니다</span></li>
-        <li><span class="num">3</span><span class="step-text"><b>프롬프트 복사</b>ChatGPT·Claude에 붙여넣기</span></li>
+        <li><span class="num">3</span><span class="step-text"><b>3종 프롬프트 만들기</b>AI에 한 번만 붙여넣기</span></li>
+        <li><span class="num">4</span><span class="step-text"><b>탭별 복사·발행</b>블로그 5분 · 플레이스 2분 · 당근 1분</span></li>
       </ol>
     </div>
   </section>
@@ -473,7 +681,7 @@
             <span class="cut-no">3</span>
             <div>
               <p class="cut-t">시공 후 <em>AFTER</em></p>
-              <p class="cut-d">모두 점등한 상태에서 시공 전과 같은 자리·같은 각도로. 비교가 되도록 꼭 같은 구도로 찍어 주세요.</p>
+              <p class="cut-d">모두 점등한 상태에서 시공 전과 같은 자리·같은 각도로. 비교가 되도록 꼭 같은 구도로 찍어 주세요. 당근 1:1 사진으로도 이 컷을 씁니다.</p>
             </div>
           </li>
           <li>
@@ -523,7 +731,7 @@
     </div>
 
     <div class="photo-grid" id="photoGrid"></div>
-    <p class="note">🔒 사진은 서버로 전송되지 않고, <b>이 브라우저 안에서만</b> 미리보기로 쓰입니다. 창을 닫으면 사라집니다.</p>
+    <p class="note">🔒 사진은 서버로 전송되지 않고, <b>이 브라우저 안에서만</b> 미리보기·1:1 자르기에 쓰입니다. 창을 닫으면 사라집니다.</p>
   </section>
 
   <!-- ══ 단계 2 ══ -->
@@ -601,39 +809,269 @@
     </div>
   </section>
 
-  <!-- ══ 단계 3 ══ -->
-  <section class="panel">
+  <!-- ══ 단계 3 : 3종 스튜디오 ══ -->
+  <section class="panel" id="studio">
     <header class="panel-head">
       <div>
         <p class="eyebrow">Step 3</p>
-        <h2>블로그 글 생성 프롬프트 만들기</h2>
+        <h2>블로그 · 플레이스 · 당근 3종 만들기</h2>
       </div>
-      <p class="panel-sub">가게 정보와 네이버 상위 노출 규칙이 담긴 프롬프트를 만들어 드립니다. 복사해서 ChatGPT·Claude에 붙여넣기만 하세요.</p>
+      <p class="panel-sub">한 번 입력한 내용으로 세 채널 프롬프트를 <b>동시에</b> 만듭니다. AI 답변을 한 번만 붙여넣으면 3개 탭으로 나눠 담아 드립니다.</p>
     </header>
 
     <div class="gen-wrap">
-      <button type="button" class="btn btn-primary" id="generateBtn"><span class="spark" aria-hidden="true">✦</span> 블로그 글 생성 프롬프트 만들기</button>
+      <button type="button" class="btn btn-primary" id="generateBtn"><span class="spark" aria-hidden="true">✦</span> 3종 콘텐츠 프롬프트 만들기</button>
     </div>
 
     <div class="output" id="outputWrap" hidden>
-      <div class="out-head">
-        <h3>완성된 프롬프트</h3>
-        <span class="out-meta" id="promptMeta"></span>
-      </div>
-      <textarea id="promptOut" readonly spellcheck="false" aria-label="완성된 프롬프트"></textarea>
 
-      <div class="out-actions">
-        <button type="button" class="btn btn-gold" id="copyBtn">📋 프롬프트 복사하기</button>
-        <a class="btn btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a>
-        <a class="btn btn-ghost" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude 열기 ↗</a>
+      <!-- ① 프롬프트 -->
+      <div class="flow-step first">
+        <div class="flow-head">
+          <span class="flow-no">1</span>
+          <h3>프롬프트 복사</h3>
+          <span class="out-meta" id="promptMeta"></span>
+        </div>
+        <p class="flow-desc">아래 버튼으로 <b>세 채널 프롬프트를 한 번에</b> 복사한 뒤, ChatGPT나 Claude에 붙여넣으세요. 사진은 프롬프트에 담기지 않으니 채팅 창에 함께 올려 주세요.</p>
+        <div class="out-actions">
+          <button type="button" class="btn btn-gold" id="copyBtn">📋 3종 프롬프트 복사</button>
+          <a class="btn btn-ghost" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a>
+          <a class="btn btn-ghost" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude 열기 ↗</a>
+        </div>
+        <details class="prompt-peek">
+          <summary>프롬프트 미리보기 (직접 고쳐도 됩니다)</summary>
+          <textarea id="promptOut" spellcheck="false" aria-label="3종 콘텐츠 프롬프트"></textarea>
+        </details>
       </div>
 
-      <ol class="howto">
-        <li>위 <b>복사 버튼</b> 누르기</li>
-        <li>ChatGPT 열어서 <b>사진과 함께 붙여넣기</b>(Ctrl+V)</li>
-        <li>나온 글 <b>네이버 블로그</b>에 올리기</li>
-      </ol>
-      <p class="out-note">프롬프트가 길면 검은 칸 안에서 위아래로 넘겨 보실 수 있습니다. 사진은 프롬프트에 담기지 않습니다. ChatGPT 창에 사진을 끌어다 놓거나 클립(📎) 버튼으로 함께 올려 주세요. 글은 그대로 올리기보다 사장님 말투로 한두 군데 손보시면 훨씬 자연스럽습니다.</p>
+      <!-- ② 답변 붙여넣기 -->
+      <div class="flow-step">
+        <div class="flow-head">
+          <span class="flow-no">2</span>
+          <h3>AI 답변 붙여넣기</h3>
+        </div>
+        <p class="flow-desc">AI가 준 답변을 <b>통째로</b> 붙여넣고 아래 버튼을 누르면 <b>[블로그]·[플레이스]·[당근]</b> 표시를 찾아 세 탭에 자동으로 나눠 담습니다.</p>
+        <textarea id="aiPaste" placeholder="[블로그]&#10;제목: ...&#10;본문: ...&#10;해시태그: ...&#10;&#10;[플레이스]&#10;제목: ...&#10;본문: ...&#10;&#10;[당근]&#10;본문: ..."></textarea>
+        <div class="split-row">
+          <button type="button" class="btn btn-navy" id="splitBtn">3개 탭에 나눠 담기</button>
+          <button type="button" class="btn-text" id="aiPasteClear">지우기</button>
+        </div>
+        <p class="note">나눠 담은 뒤에는 각 탭에서 <b>글자수</b>를 확인하고, 필요하면 직접 고쳐서 복사하시면 됩니다. 탭에 직접 붙여넣어도 됩니다.</p>
+      </div>
+
+      <!-- ③ 탭 -->
+      <div class="flow-step">
+        <div class="flow-head">
+          <span class="flow-no">3</span>
+          <h3>탭별 확인 → 복사 → 발행</h3>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="채널 선택">
+          <button type="button" class="tab-btn" id="tabbtn-blog" role="tab" aria-selected="true" aria-controls="tab-blog" tabindex="0">
+            <span class="tb-name">네이버 블로그</span>
+            <span class="tab-state" id="state-blog" data-state="empty">빈칸</span>
+          </button>
+          <button type="button" class="tab-btn" id="tabbtn-place" role="tab" aria-selected="false" aria-controls="tab-place" tabindex="-1">
+            <span class="tb-name">플레이스 새소식</span>
+            <span class="tab-state" id="state-place" data-state="empty">빈칸</span>
+          </button>
+          <button type="button" class="tab-btn" id="tabbtn-danggeun" role="tab" aria-selected="false" aria-controls="tab-danggeun" tabindex="-1">
+            <span class="tb-name">당근 소식</span>
+            <span class="tab-state" id="state-danggeun" data-state="empty">빈칸</span>
+          </button>
+        </div>
+
+        <!-- ═══ 탭 1 : 블로그 ═══ -->
+        <div class="tabpanel" id="tab-blog" role="tabpanel" aria-labelledby="tabbtn-blog">
+          <div class="specs">
+            <span class="spec">본문 1,800~2,500자</span>
+            <span class="spec">제목 25~40자</span>
+            <span class="spec">해시태그 10개</span>
+            <span class="spec gray">사진 5~10장 · 전/후 같은 각도</span>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="fl" for="blogTitle">제목</label>
+              <span class="count" id="count-blogTitle">0 / 40자</span>
+            </div>
+            <input type="text" id="blogTitle" placeholder="예: 남양주 수석동 실링팬 설치, 여름 환기 고민 한 번에 해결">
+            <div class="meter" id="meter-blogTitle"><i></i></div>
+            <div class="alts" id="blogTitleAlts" hidden></div>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="fl" for="blogBody">본문</label>
+              <span class="count" id="count-blogBody">0 / 1,800~2,500자</span>
+            </div>
+            <textarea id="blogBody" placeholder="AI가 쓴 블로그 본문을 붙여넣으세요."></textarea>
+            <div class="meter" id="meter-blogBody"><i></i></div>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="fl" for="blogTags">해시태그</label>
+              <span class="count" id="count-blogTags">0개 / 10개</span>
+            </div>
+            <input type="text" id="blogTags" placeholder="#남양주실링팬 #수석동조명 #실링팬설치">
+          </div>
+
+          <div class="out-actions">
+            <button type="button" class="btn btn-gold" data-copy="blog">📋 제목+본문+해시태그 복사</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy="blogBody">본문만</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy="blogTitle">제목만</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy="blogTags">해시태그만</button>
+          </div>
+
+          <details class="prompt-peek">
+            <summary>이 채널 프롬프트만 따로 복사 (블로그만 다시 쓸 때)</summary>
+            <textarea class="chPrompt" id="prompt-blog" spellcheck="false" aria-label="블로그 전용 프롬프트"></textarea>
+            <div class="prompt-copy-row"><button type="button" class="btn btn-ghost btn-sm" data-copyprompt="blog">블로그 프롬프트 복사</button></div>
+          </details>
+
+          <div class="publish" id="publish-blog">
+            <div class="publish-head"><h4>사장님 3분 발행</h4><span class="pct" id="chk-blog-progress">0/3</span></div>
+            <ul class="chk">
+              <li><label><input type="checkbox" data-ch="blog" data-k="copy">제목·본문 복사했어요</label></li>
+              <li><label><input type="checkbox" data-ch="blog" data-k="open">블로그 글쓰기 화면을 열었어요</label><a class="open-link" href="https://blog.naver.com/" target="_blank" rel="noopener noreferrer" data-opened="blog">열기 ↗</a></li>
+              <li><label><input type="checkbox" data-ch="blog" data-k="pub">사진 올리고 발행까지 마쳤어요</label></li>
+            </ul>
+            <button type="button" class="btn-text" data-reset="blog">체크 새로 하기</button>
+          </div>
+
+          <p class="note">네이버 블로그는 사진을 본문 중간에 넣는 게 좋습니다. 스마트에디터에서 사진을 먼저 올리고, <b>제목·본문을 따로</b> 붙여넣으세요. 제목 후보가 여러 개면 제목 칸 아래 버튼으로 바꿔 볼 수 있습니다.</p>
+        </div>
+
+        <!-- ═══ 탭 2 : 플레이스 ═══ -->
+        <div class="tabpanel" id="tab-place" role="tabpanel" aria-labelledby="tabbtn-place" hidden>
+          <div class="specs">
+            <span class="spec">제목 5~40자</span>
+            <span class="spec">본문 10~900자</span>
+            <span class="spec">사진 1~5장</span>
+            <span class="spec gray">공지 최대 45일 · 주 1~2회</span>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="fl" for="placeTitle">제목</label>
+              <span class="count" id="count-placeTitle">0 / 40자 (5~40자)</span>
+            </div>
+            <input type="text" id="placeTitle" placeholder="예: 다산동 거실 실링팬 시공 완료">
+            <div class="meter" id="meter-placeTitle"><i></i></div>
+            <p class="limit" id="limit-placeTitle" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="fl" for="placeBody">본문</label>
+              <span class="count" id="count-placeBody">0 / 900자</span>
+            </div>
+            <textarea id="placeBody" placeholder="AI가 쓴 플레이스 새소식 본문을 붙여넣으세요."></textarea>
+            <div class="meter" id="meter-placeBody"><i></i></div>
+            <p class="limit" id="limit-placeBody" hidden></p>
+          </div>
+
+          <div class="photo-hint" id="placePhotoHint">
+            <img id="placePhotoThumb" alt="시공 후 사진 미리보기" hidden>
+            <div>
+              <p class="ph-title">새소식에는 사진이 1장 이상 필요합니다</p>
+              <p class="ph-desc">'시공 후' 사진을 쓰면 가장 좋습니다. 당근 탭에서 1:1로 자른 사진을 같이 쓰셔도 됩니다.</p>
+            </div>
+          </div>
+
+          <div class="out-actions">
+            <button type="button" class="btn btn-gold" data-copy="place">📋 제목+본문 복사</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy="placeBody">본문만</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-copy="placeTitle">제목만</button>
+          </div>
+
+          <details class="prompt-peek">
+            <summary>이 채널 프롬프트만 따로 복사 (플레이스만 다시 쓸 때)</summary>
+            <textarea class="chPrompt" id="prompt-place" spellcheck="false" aria-label="플레이스 전용 프롬프트"></textarea>
+            <div class="prompt-copy-row"><button type="button" class="btn btn-ghost btn-sm" data-copyprompt="place">플레이스 프롬프트 복사</button></div>
+          </details>
+
+          <div class="publish" id="publish-place">
+            <div class="publish-head"><h4>사장님 3분 발행</h4><span class="pct" id="chk-place-progress">0/3</span></div>
+            <ul class="chk">
+              <li><label><input type="checkbox" data-ch="place" data-k="copy">제목·본문 복사했어요</label></li>
+              <li><label><input type="checkbox" data-ch="place" data-k="open">스마트플레이스 사장님센터를 열었어요</label><a class="open-link" href="https://new.smartplace.naver.com/" target="_blank" rel="noopener noreferrer" data-opened="place">열기 ↗</a></li>
+              <li><label><input type="checkbox" data-ch="place" data-k="pub">사진 1장 올리고 새소식 등록을 마쳤어요</label></li>
+            </ul>
+            <button type="button" class="btn-text" data-reset="place">체크 새로 하기</button>
+          </div>
+
+          <p class="note">플레이스 새소식은 <b>사업주 계정</b>에서만 등록됩니다. 같은 내용을 반복 발행하면 스팸 페널티 위험이 있으니 <b>주 1~2회</b>가 좋습니다. 병원 업종은 새소식 기능이 없습니다.</p>
+        </div>
+
+        <!-- ═══ 탭 3 : 당근 ═══ -->
+        <div class="tabpanel" id="tab-danggeun" role="tabpanel" aria-labelledby="tabbtn-danggeun" hidden>
+          <div class="specs">
+            <span class="spec">본문 150~350자</span>
+            <span class="spec">광고캐시 120자 이상</span>
+            <span class="spec">사진 1장 1:1</span>
+            <span class="spec gray">외부 링크 금지</span>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label class="fl" for="dangBody">본문 <span class="opt">제목 없음</span></label>
+              <span class="count" id="count-dangBody">0 / 350자</span>
+            </div>
+            <textarea id="dangBody" placeholder="이웃에게 말 걸 듯 쓴 당근 소식을 붙여넣으세요."></textarea>
+            <div class="meter" id="meter-dangBody"><i></i></div>
+            <div class="checkline" id="dangCash">
+              <span>광고캐시 10,000원 조건</span>
+              <span class="pill-no" id="dangCashText">글 120자 이상</span>
+              <span class="pill-no" id="dangCashPhoto">사진 1장</span>
+            </div>
+            <div class="warnbox" id="dangLinkWarn" hidden></div>
+            <div class="infobox" id="dangLinkOk" hidden>✅ 외부 플랫폼 링크가 없습니다. 이대로 올려도 좋습니다.</div>
+          </div>
+
+          <div class="out-actions">
+            <button type="button" class="btn btn-gold" data-copy="dangBody">📋 본문 복사</button>
+          </div>
+
+          <details class="prompt-peek">
+            <summary>이 채널 프롬프트만 따로 복사 (당근만 다시 쓸 때)</summary>
+            <textarea class="chPrompt" id="prompt-danggeun" spellcheck="false" aria-label="당근 전용 프롬프트"></textarea>
+            <div class="prompt-copy-row"><button type="button" class="btn btn-ghost btn-sm" data-copyprompt="danggeun">당근 프롬프트 복사</button></div>
+          </details>
+
+          <div class="crop">
+            <div class="crop-head">
+              <h4>당근용 1:1 정사각 사진</h4>
+              <select id="cropPick" class="select" aria-label="자를 사진 선택"></select>
+            </div>
+            <div class="crop-stage" id="cropStage" hidden>
+              <canvas id="cropCanvas" width="1080" height="1080" aria-label="1:1 정사각 미리보기"></canvas>
+            </div>
+            <p class="crop-empty" id="cropEmpty">먼저 Step 1에서 사진을 올려 주세요. 올린 사진을 골라 1:1로 자를 수 있습니다.</p>
+            <div class="crop-tools" id="cropTools" hidden>
+              <label>확대 <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1"></label>
+              <button type="button" class="btn btn-ghost btn-sm" id="cropCenter">가운데로</button>
+              <button type="button" class="btn btn-gold btn-sm" id="cropSave">1:1 JPG 저장</button>
+            </div>
+            <p class="note">사진을 <b>끌어서 위치</b>를 옮기고, <b>확대</b> 슬라이더로 조절하세요. 1080×1080 JPG로 저장됩니다. 사진은 서버로 가지 않습니다.</p>
+          </div>
+
+          <div class="publish" id="publish-danggeun">
+            <div class="publish-head"><h4>사장님 1분 발행</h4><span class="pct" id="chk-danggeun-progress">0/3</span></div>
+            <ul class="chk">
+              <li><label><input type="checkbox" data-ch="danggeun" data-k="copy">본문 복사했어요</label></li>
+              <li><label><input type="checkbox" data-ch="danggeun" data-k="open">당근 비즈프로필을 열었어요</label><a class="open-link" href="https://business.daangn.com/" target="_blank" rel="noopener noreferrer" data-opened="danggeun">열기 ↗</a></li>
+              <li><label><input type="checkbox" data-ch="danggeun" data-k="pub">사진 1:1 올리고 소식 등록을 마쳤어요</label></li>
+            </ul>
+            <button type="button" class="btn-text" data-reset="danggeun">체크 새로 하기</button>
+          </div>
+
+          <p class="note">당근 소식에는 <b>다른 플랫폼 링크를 넣지 마세요</b>. 홈페이지·크몽·인스타그램으로 손님을 보내는 글로 보이면 제재 대상이 될 수 있습니다. 동네 이름과 이번 주 가능 시간을 넣으면 반응이 좋습니다.</p>
+        </div>
+      </div>
+
+      <p class="out-note">🔒 이 도구는 글을 만들어 <b>복사</b>해 드릴 뿐, 네이버·당근에 자동으로 로그인하거나 대신 올리지 않습니다. 마지막 발행 버튼은 사장님이 직접 눌러 주세요. (자동 로그인·자동 게시는 네이버 약관에서 금지되어 있습니다.)</p>
     </div>
   </section>
 
@@ -641,7 +1079,7 @@
 
 <footer>
   <p><span class="shop">샛별조명</span> · 남양주 수석동 · 0507-1468-5089<br>
-  이 도구는 인터넷 없이 이 파일 하나로 작동합니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p>
+  이 도구는 인터넷 없이 이 파일 하나로 작동합니다. 입력한 내용과 붙여넣은 글은 이 브라우저에만 저장됩니다.</p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -684,7 +1122,7 @@
     toastEl.classList.toggle("bad", !!bad);
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2800);
   }
 
   /* ─────────────────────────────────────────
@@ -736,8 +1174,6 @@
 
   function renderPhotos(){
     photoGrid.textContent = "";
-    var counts = roleCounts();
-    var seen = {};
     var assigned = 0;
 
     photos.forEach(function(p, i){
@@ -763,6 +1199,7 @@
       rm.addEventListener("click", function(){
         URL.revokeObjectURL(p.url);
         photos = photos.filter(function(x){ return x.id !== p.id; });
+        if(cropPhotoId === p.id){ cropPhotoId = ""; cropImg = null; }
         renderPhotos();
       });
       wrap.appendChild(rm);
@@ -773,7 +1210,7 @@
       var sel = document.createElement("select");
       sel.className = "ph-role";
       sel.setAttribute("aria-label", (i + 1) + "번 사진 역할");
-      ROLES.forEach(function(r, ri){
+      ROLES.forEach(function(r){
         var o = document.createElement("option");
         o.value = r;
         o.textContent = r;
@@ -784,22 +1221,30 @@
       sel.addEventListener("change", function(){
         p.role = sel.value;
         sel.dataset.r = String(ROLES.indexOf(p.role));
-        refreshCounts();
+        refreshPhotoCounts();
+        refreshCropOptions();
       });
       body.appendChild(sel);
       wrap.appendChild(body);
 
       photoGrid.appendChild(wrap);
       if(p.role) assigned++;
-      seen[p.role] = (seen[p.role] || 0) + 1;
     });
 
     clearBtn.hidden = photos.length === 0;
     photoCount.innerHTML = "사진 <span>" + photos.length + "</span>장 · 역할 지정 <span>" + assigned + "</span>장";
-    if(photos.length === 0) photoCount.innerHTML = "사진 <span>0</span>장 · 역할 지정 <span>0</span>장";
+    $("placePhotoThumb").hidden = photos.length === 0;
+
+    var after = photos.filter(function(p){ return p.role === ROLES[2]; })[0] || photos[0];
+    if(after){
+      $("placePhotoThumb").src = after.url;
+      $("placePhotoThumb").hidden = false;
+    }
+
+    refreshCropOptions();
   }
 
-  function refreshCounts(){
+  function refreshPhotoCounts(){
     var assigned = photos.filter(function(p){ return !!p.role; }).length;
     photoCount.innerHTML = "사진 <span>" + photos.length + "</span>장 · 역할 지정 <span>" + assigned + "</span>장";
   }
@@ -814,6 +1259,8 @@
     if(!confirm("올린 사진 " + photos.length + "장을 모두 지울까요?")) return;
     photos.forEach(function(p){ URL.revokeObjectURL(p.url); });
     photos = [];
+    cropImg = null;
+    cropPhotoId = "";
     renderPhotos();
     toast("사진을 모두 지웠습니다");
   });
@@ -915,9 +1362,9 @@
     toast("입력 내용을 지웠습니다");
   });
 
-  /* ─────────────────────────────────────────
-     단계 3 — 프롬프트 생성
-  ───────────────────────────────────────── */
+  /* ═════════════════════════════════════════
+     3종 스튜디오 — 프롬프트
+  ═════════════════════════════════════════ */
   function val(id){ return $(id).value.trim().replace(/\s+/g, " "); }
 
   function emptyNote(){
@@ -933,16 +1380,10 @@
     return p.role;
   }
 
-  function buildPrompt(){
+  function factsLines(){
     var region = val("f1"), items = val("f2"), worry = val("f3"), care = val("f4"), note = val("f5");
     var counts = roleCounts();
     var L = [];
-
-    L.push("[샛별조명 네이버 블로그 시공 후기 작성 요청]");
-    L.push("");
-    L.push("저는 경기도 남양주에서 30년째 조명을 하고 있는 '샛별조명' 사장님입니다.");
-    L.push("아래 내용을 바탕으로 네이버 블로그에 올릴 시공 후기 글을 써 주세요.");
-    L.push("");
 
     L.push("■ 우리 가게 정보 (사실 그대로 반영해 주세요)");
     L.push("- 상호: 샛별조명 (네이버 플레이스 이름: 샛별전기조명)");
@@ -952,20 +1393,6 @@
     L.push("- 전화: 0507-1468-5089");
     L.push("- 당근마켓 비즈프로필 '샛별조명' 운영 중 (사업자 인증 완료)");
     L.push("- 무료 주차 가능, 남양주 지역화폐(남양주페이) 사용 가능");
-    L.push("");
-
-    L.push("■ 네이버 상위 노출 글쓰기 규칙");
-    L.push("1. 제목은 3가지 안을 제안해 주세요. 세 안 모두 '지역 + 품목 + 고객 고민 해결' 구조로, 25자 안팎이면 좋습니다.");
-    L.push("   (예: 남양주 수석동 실링팬 설치, 여름 환기 고민 한 번에 해결)");
-    L.push("2. 본문은 이 순서로 써 주세요: 인사(첫인사 + 오늘 작업 소개) → 시공 전(고객 상황과 고민) → 시공 과정(어떻게 했는지) → 시공 후(달라진 점) → 상담 안내(전화·주차·지역화폐).");
-    L.push("3. 모바일에서 읽기 좋게 2~3줄마다 줄을 바꾸고, 한 문단은 2~3문장으로 짧게 써 주세요. 이모지는 꼭 필요한 곳에만 2~3개.");
-    L.push("4. 사진은 아래 순서대로 본문에 [여기에 OO 사진 삽입]이라고 표시해 주시고, 그 아래에 사진을 설명하는 캡션을 한 줄씩 붙여 주세요.");
-    L.push("5. 해시태그는 10개. 지역명(남양주, 수석동, 다산동, 별내동, 구리 등) + 품목 + 고객 고민 키워드를 섞어 주세요.");
-    L.push("6. 사실만 써 주세요. 실제로 하지 않은 공사, 확인되지 않은 가격·브랜드·성능은 쓰지 마세요. 가격은 \"현장 상태에 따라 다르니 전화로 문의\" 정도로만 남겨 주세요.");
-    L.push("7. 말투는 사장님이 직접 쓴 것처럼 담백하고 정중한 존댓말. 광고 문구처럼 과장하지 말고, 옆집 이웃에게 설명하듯 써 주세요.");
-    L.push("8. 마지막 상담 안내에 전화번호 0507-1468-5089, 무료 주차, 남양주 지역화폐 사용 가능을 자연스럽게 꼭 넣어 주세요.");
-    L.push("9. 모르는 내용은 지어내지 말고, 사진으로 확인이 필요한 부분은 [확인 필요]라고 표시해 주세요.");
-    L.push("10. 본문에는 마크다운 기호(**굵게**, ## 소제목)를 쓰지 말고, 네이버 스마트에디터에 그대로 붙여넣어도 깔끔한 평문으로 써 주세요.");
     L.push("");
 
     L.push("■ 이번 시공 정보 (제가 답한 내용)");
@@ -991,28 +1418,146 @@
       L.push("사진은 따로 없습니다. 본문에 사진이 들어갈 자리를 [여기에 시공 전 사진 삽입]처럼 표시만 해 주세요.");
     }
     L.push("");
+    return L;
+  }
 
-    L.push("■ 출력 형식");
-    L.push("아래 순서로 정리해 주세요.");
-    L.push("[제목 3안]");
-    L.push("1) ...");
-    L.push("2) ...");
-    L.push("3) ...");
-    L.push("");
-    L.push("[본문]");
-    L.push("(위 구조대로, 사진 삽입 표시와 캡션 포함)");
-    L.push("");
-    L.push("[해시태그 10개]");
-    L.push("#... #...");
-    L.push("");
-    L.push("[발행 전 사장님 확인 3가지]");
-    L.push("- 사진과 글 내용이 어긋난 곳은 없는지");
-    L.push("- 실제로 하지 않은 시공이 들어가 있지 않은지");
-    L.push("- 전화번호·주차·지역화폐 안내가 맞는지");
-    L.push("");
-    L.push("그럼 잘 부탁드립니다. 남양주 이웃들이 읽고 \"여기다 맡기면 되겠다\" 싶게 써 주세요.");
+  function commonBanLines(){
+    return [
+      "■ 공통 금지 (꼭 지켜 주세요)",
+      "1. 실제로 하지 않은 시공, 확인되지 않은 가격·브랜드·성능·후기를 쓰지 마세요.",
+      "2. 모르는 내용은 지어내지 말고 [확인 필요]라고 표시해 주세요.",
+      "3. '최고', '1등', '완벽' 같은 과장 표현을 쓰지 마세요.",
+      "4. 마크다운 기호(**굵게**, ## 소제목)를 쓰지 말고, 앱에 그대로 붙여넣어도 깔끔한 평문으로 써 주세요.",
+      "5. 세 채널의 문장을 서로 복사하지 마세요. 채널마다 다시 써 주세요. (같은 글이 여러 곳에 올라가면 스팸으로 보일 수 있습니다.)",
+      ""
+    ];
+  }
 
+  function blogRuleLines(){
+    return [
+      "■ 네이버 블로그 규격",
+      "1. 제목: 25~40자. '지역 + 품목 + 고객 고민 해결' 구조로 3개 안을 주세요. 첫 번째를 대표 제목으로 씁니다.",
+      "2. 본문: 공백 포함 1,800~2,500자. 이보다 짧으면 검색에서 불리합니다.",
+      "3. 순서: 인사(첫인사 + 오늘 작업 소개) → 시공 전(고객 상황과 고민) → 시공 과정(어떻게 했는지) → 시공 후(달라진 점) → 상담 안내(전화·주차·지역화폐).",
+      "4. 모바일에서 읽기 좋게 2~3줄마다 줄을 바꾸고, 한 문단은 2~3문장으로 짧게 써 주세요. 이모지는 꼭 필요한 곳에만 2~3개.",
+      "5. 사진은 위 구성 순서대로 [여기에 OO 사진 삽입]이라고 표시하고, 그 아래에 사진을 설명하는 캡션을 한 줄씩 붙여 주세요.",
+      "6. 해시태그는 10개. 지역명(남양주, 수석동, 다산동, 별내동, 구리 등) + 품목 + 고객 고민 키워드를 섞어 주세요.",
+      "7. 가격은 \"현장 상태에 따라 다르니 전화로 문의\" 정도로만 남겨 주세요.",
+      "8. 말투는 사장님이 직접 쓴 것처럼 담백하고 정중한 존댓말. 옆집 이웃에게 설명하듯 써 주세요.",
+      "9. 마지막 상담 안내에 전화번호 0507-1468-5089, 무료 주차, 남양주 지역화폐 사용 가능을 자연스럽게 꼭 넣어 주세요.",
+      ""
+    ];
+  }
+
+  function placeRuleLines(){
+    return [
+      "■ 네이버 플레이스 새소식 규격",
+      "1. 제목: 5~40자 (권장 15~20자). 지역 + 품목 + 핵심 한 가지로 짧게.",
+      "2. 본문: 10~900자 (권장 400~900자). 900자를 넘으면 등록되지 않습니다. 반드시 900자 안으로 써 주세요.",
+      "3. 공지·안내 말투로 짧고 정확하게. 회사 자랑, 감성적인 수사, 블로그와 같은 문장은 넣지 마세요.",
+      "4. 들어갈 것: 해당되면 기간, 대상, 이용 방법, 전화 0507-1468-5089, 무료 주차·남양주페이 안내.",
+      "5. 사진 1~5장은 제가 올립니다. 본문에는 사진 설명을 길게 쓰지 말고 글만 써 주세요.",
+      "6. 과장 없이 사실만. 새소식은 광고보다 '안내'에 가깝게 써 주세요.",
+      ""
+    ];
+  }
+
+  function dangRuleLines(){
+    return [
+      "■ 당근 비즈프로필 소식 규격",
+      "1. 제목은 없습니다. 본문만 써 주세요.",
+      "2. 본문: 150~350자 (최소 120자). 120자 이상이면 광고캐시 조건이 됩니다. 350자는 권장 상한입니다.",
+      "3. 이웃에게 말을 걸 듯 편한 말투. \"안녕하세요, 수석동 샛별조명입니다\" 정도의 인사로 시작해 주세요.",
+      "4. 동네 이름(수석동·다산동·별내동·구리 등)과 이번 주 가능한 시간을 꼭 넣어 주세요.",
+      "5. 외부 플랫폼 링크(홈페이지·크몽·인스타그램·블로그 주소)를 절대 넣지 마세요.",
+      "6. 과장 없이 사실만. 사진 1장은 제가 정사각으로 잘라 올립니다.",
+      ""
+    ];
+  }
+
+  function outputFormatLines(channels){
+    var L = ["■ 출력 형식 (아래 표시를 글자 그대로 넣고, 인사말이나 다른 설명은 붙이지 마세요)"];
+    if(channels.indexOf("blog") > -1){
+      L.push("[블로그]");
+      L.push("제목: (대표 제목)");
+      L.push("제목2: (두 번째 제목안)");
+      L.push("제목3: (세 번째 제목안)");
+      L.push("본문:");
+      L.push("(본문 1,800~2,500자, 사진 삽입 표시와 캡션 포함)");
+      L.push("해시태그:");
+      L.push("#... #... (10개)");
+      L.push("");
+    }
+    if(channels.indexOf("place") > -1){
+      L.push("[플레이스]");
+      L.push("제목: (5~40자)");
+      L.push("본문:");
+      L.push("(본문 10~900자)");
+      L.push("");
+    }
+    if(channels.indexOf("dang") > -1){
+      L.push("[당근]");
+      L.push("본문:");
+      L.push("(본문 150~350자)");
+      L.push("");
+    }
+    return L;
+  }
+
+  function buildMasterPrompt(){
+    var L = [];
+    L.push("[샛별조명 3채널 콘텐츠 동시 작성 요청 — 블로그 · 플레이스 새소식 · 당근 소식]");
+    L.push("");
+    L.push("저는 경기도 남양주에서 30년째 조명을 하고 있는 '샛별조명' 사장님입니다.");
+    L.push("아래 내용을 바탕으로 세 채널에 올릴 글을 한 번에 써 주세요. 같은 사진과 사실에서 나오지만, 문장을 그대로 복사하지 말고 채널마다 다시 써 주세요.");
+    L.push("");
+    L = L.concat(factsLines());
+    L.push("■ 세 채널 규격 (반드시 지켜 주세요)");
+    L.push("① 네이버 블로그 — 제목 25~40자(3안), 본문 1,800~2,500자, 사진 삽입 표시+캡션, 해시태그 10개, 정중한 존댓말");
+    L.push("② 네이버 플레이스 새소식 — 제목 5~40자, 본문 10~900자(권장 400~900자), 공지·안내 말투, 회사 자랑·블로그와 같은 문장 금지");
+    L.push("③ 당근 비즈프로필 소식 — 제목 없음, 본문 150~350자(최소 120자), 이웃에게 말 걸 듯한 말투, 동네 이름+이번 주 가능 시간, 외부 플랫폼 링크 절대 금지");
+    L.push("");
+    L = L.concat(commonBanLines());
+    L = L.concat(outputFormatLines(["blog", "place", "dang"]));
+    L.push("그럼 잘 부탁드립니다. 남양주 이웃들이 읽고 \"여기다 맡기면 되겠다\" 싶게, 세 채널을 각각 다른 목소리로 써 주세요.");
     return L.join("\n");
+  }
+
+  function buildChannelPrompt(ch){
+    var L = [];
+    if(ch === "blog"){
+      L.push("[샛별조명 네이버 블로그 시공 후기 작성 요청]");
+      L.push("");
+      L.push("저는 경기도 남양주에서 30년째 조명을 하고 있는 '샛별조명' 사장님입니다.");
+      L.push("아래 내용을 바탕으로 네이버 블로그에 올릴 시공 후기 글을 써 주세요.");
+    }else if(ch === "place"){
+      L.push("[샛별조명 네이버 플레이스 새소식 작성 요청]");
+      L.push("");
+      L.push("저는 경기도 남양주에서 30년째 조명을 하고 있는 '샛별조명' 사장님입니다.");
+      L.push("아래 내용을 바탕으로 네이버 플레이스에 올릴 '새소식' 글을 써 주세요.");
+    }else{
+      L.push("[샛별조명 당근 비즈프로필 소식 작성 요청]");
+      L.push("");
+      L.push("저는 경기도 남양주에서 30년째 조명을 하고 있는 '샛별조명' 사장님입니다.");
+      L.push("아래 내용을 바탕으로 당근 비즈프로필에 올릴 '소식' 글을 써 주세요.");
+    }
+    L.push("");
+    L = L.concat(factsLines());
+    if(ch === "blog"){ L = L.concat(blogRuleLines()); }
+    else if(ch === "place"){ L = L.concat(placeRuleLines()); }
+    else { L = L.concat(dangRuleLines()); }
+    L = L.concat(commonBanLines());
+    L = L.concat(outputFormatLines([ch]));
+    L.push("그럼 잘 부탁드립니다.");
+    return L.join("\n");
+  }
+
+  function fillChannelPrompts(){
+    var map = { blog: "prompt-blog", place: "prompt-place", danggeun: "prompt-danggeun" };
+    Object.keys(map).forEach(function(ch){
+      var el = $(map[ch]);
+      if(el) el.value = buildChannelPrompt(ch === "danggeun" ? "dang" : ch);
+    });
   }
 
   function updateMeta(){
@@ -1023,8 +1568,9 @@
 
   $("generateBtn").addEventListener("click", function(){
     var filled = FIELDS.filter(function(id){ return $(id).value.trim() !== ""; }).length;
-    lastPrompt = buildPrompt();
+    lastPrompt = buildMasterPrompt();
     $("promptOut").value = lastPrompt;
+    fillChannelPrompts();
     $("outputWrap").hidden = false;
     updateMeta();
     $("outputWrap").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1032,11 +1578,14 @@
     if(!photos.length && filled <= 1){
       toast("사진과 답변이 거의 비어 있어요 — 한두 개만 채우면 훨씬 좋아집니다");
     }else{
-      toast("프롬프트가 완성됐습니다 ✨");
+      toast("3종 프롬프트가 완성됐습니다 ✨ 복사해서 AI에 붙여넣으세요");
     }
+    updateAllCounters();
   });
 
-  /* 복사 */
+  /* ─────────────────────────────────────────
+     복사
+  ───────────────────────────────────────── */
   function legacyCopy(text){
     var ta = document.createElement("textarea");
     ta.value = text;
@@ -1053,27 +1602,675 @@
     return ok;
   }
 
+  function copyToClipboard(text, done){
+    if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(); }).catch(function(){
+        if(legacyCopy(text)){ done(); }
+        else{ toast("복사가 안 됐습니다. 길게 눌러 직접 복사해 주세요", true); }
+      });
+    }else{
+      if(legacyCopy(text)){ done(); }
+      else{ toast("복사가 안 됐습니다. 길게 눌러 직접 복사해 주세요", true); }
+    }
+  }
+
   $("copyBtn").addEventListener("click", function(){
     var text = $("promptOut").value || lastPrompt;
     if(!text){ toast("먼저 프롬프트를 만들어 주세요", true); return; }
-    if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){
-        toast("복사 완료! ChatGPT에 붙여넣으세요 📋");
-      }).catch(function(){
-        if(legacyCopy(text)) toast("복사 완료! ChatGPT에 붙여넣으세요 📋");
-        else toast("복사가 안 됐습니다. 프롬프트를 길게 눌러 직접 복사해 주세요", true);
-      });
+    copyToClipboard(text, function(){
+      toast("3종 프롬프트 복사 완료! ChatGPT에 붙여넣으세요 📋");
+    });
+  });
+
+  /* ═════════════════════════════════════════
+     3종 스튜디오 — 탭 · 카운터 · 복사 · 체크
+  ═════════════════════════════════════════ */
+  var TABS = ["blog", "place", "danggeun"];
+  var DRAFT_FIELDS = ["blogTitle", "blogBody", "blogTags", "placeTitle", "placeBody", "dangBody"];
+  var DRAFT_KEY = "saetbyeol_3ch_drafts_v1";
+  var CHECK_KEY = "saetbyeol_3ch_checks_v1";
+  var FIELD_CHANNEL = {
+    blogTitle: "blog", blogBody: "blog", blogTags: "blog",
+    placeTitle: "place", placeBody: "place",
+    dangBody: "danggeun"
+  };
+
+  function charLen(s){ return s ? Array.from(s).length : 0; }
+  function fmt(n){ return n.toLocaleString("ko-KR"); }
+
+  /* 탭 전환 */
+  function selectTab(ch){
+    TABS.forEach(function(t){
+      var btn = $("tabbtn-" + t), panel = $("tab-" + t);
+      if(!btn || !panel) return;
+      var on = (t === ch);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+  }
+
+  TABS.forEach(function(t){
+    var btn = $("tabbtn-" + t);
+    btn.addEventListener("click", function(){ selectTab(t); });
+    btn.addEventListener("keydown", function(e){
+      var i = TABS.indexOf(t);
+      if(e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        e.preventDefault();
+        var n = (i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
+        selectTab(TABS[n]);
+        $("tabbtn-" + TABS[n]).focus();
+      }
+    });
+  });
+
+  /* 카운터 */
+  function paint(id, pct, state){
+    var m = $("meter-" + id);
+    if(m){
+      m.className = "meter" + (state ? " " + state : "");
+      var bar = m.firstElementChild;
+      if(bar) bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+    var c = $("count-" + id);
+    if(c) c.className = "count" + (state ? " " + state : "");
+  }
+
+  function showLimit(id, msg){
+    var el = $("limit-" + id);
+    if(!el) return;
+    if(msg){ el.hidden = false; el.textContent = "⚠️ " + msg; }
+    else{ el.hidden = true; el.textContent = ""; }
+  }
+
+  function updateCounter(id){
+    var el = $(id);
+    if(!el) return;
+    var v = el.value;
+    var len = charLen(v);
+    var text = "", state = "", pct = 0;
+
+    if(id === "blogTitle"){
+      pct = len / 40 * 100;
+      if(!len){ text = "0 / 40자"; }
+      else if(len < 25){ state = "low"; text = len + " / 40자 · " + (25 - len) + "자 더"; }
+      else if(len <= 40){ state = "ok"; text = len + " / 40자 · 좋아요"; }
+      else { state = "low"; text = len + " / 40자 · " + (len - 40) + "자 초과"; }
+    }
+    else if(id === "blogBody"){
+      pct = len / 2500 * 100;
+      if(!len){ text = "0 / 1,800~2,500자"; }
+      else if(len < 1800){ state = "low"; text = fmt(len) + "자 · " + (1800 - len) + "자 더"; }
+      else if(len <= 2500){ state = "ok"; text = fmt(len) + "자 · 규격 좋아요"; }
+      else { state = "low"; text = fmt(len) + "자 · 권장보다 " + fmt(len - 2500) + "자 길어요"; }
+    }
+    else if(id === "blogTags"){
+      var tags = v.split(/\s+/).filter(function(t){ return t.charAt(0) === "#"; });
+      if(!tags.length){ text = "0개 / 10개"; }
+      else if(tags.length >= 8 && tags.length <= 12){ state = "ok"; text = tags.length + "개 / 10개"; }
+      else { state = "low"; text = tags.length + "개 / 10개"; }
+    }
+    else if(id === "placeTitle"){
+      pct = len / 40 * 100;
+      if(!len){ text = "0 / 40자 (5~40자)"; showLimit(id, ""); }
+      else if(len < 5){ state = "over"; text = len + " / 40자 · 최소 5자"; showLimit(id, "제목이 5자보다 짧으면 등록되지 않습니다."); }
+      else if(len <= 40){ state = "ok"; text = len + " / 40자 · 좋아요"; showLimit(id, ""); }
+      else { state = "over"; text = len + " / 40자 · " + (len - 40) + "자 초과"; showLimit(id, "제목은 40자까지입니다. " + (len - 40) + "자를 줄여 주세요."); }
+    }
+    else if(id === "placeBody"){
+      pct = len / 900 * 100;
+      if(!len){ text = "0 / 900자 (10~900자)"; showLimit(id, ""); }
+      else if(len < 10){ state = "over"; text = len + " / 900자 · 최소 10자"; showLimit(id, "본문이 10자보다 짧으면 등록되지 않습니다."); }
+      else if(len < 400){ state = "low"; text = fmt(len) + " / 900자 · 400자 이상 권장"; showLimit(id, ""); }
+      else if(len <= 900){ state = "ok"; text = fmt(len) + " / 900자 · 규격 좋아요"; showLimit(id, ""); }
+      else { state = "over"; text = fmt(len) + " / 900자 · " + fmt(len - 900) + "자 초과"; showLimit(id, "900자를 넘으면 플레이스에 등록되지 않습니다. " + fmt(len - 900) + "자를 줄여 주세요."); }
+    }
+    else if(id === "dangBody"){
+      pct = len / 350 * 100;
+      if(!len){ text = "0 / 350자"; }
+      else if(len < 120){ state = "over"; text = len + "자 · 120자까지 " + (120 - len) + "자"; }
+      else if(len < 150){ state = "low"; text = len + "자 · 150~350자 권장"; }
+      else if(len <= 350){ state = "ok"; text = len + " / 350자 · 규격 좋아요"; }
+      else { state = "low"; text = len + "자 · 350자 권장 초과"; }
+    }
+
+    paint(id, pct, state);
+    var c = $("count-" + id);
+    if(c) c.textContent = text;
+  }
+
+  function updateDangChecks(){
+    var len = charLen($("dangBody").value);
+    var hasPhoto = photos.length > 0;
+    var cash = $("dangCashText");
+    cash.className = len >= 120 ? "pill-ok" : "pill-no";
+    cash.textContent = len >= 120 ? ("글 " + len + "자 충족") : "글 120자 미만";
+    var ph = $("dangCashPhoto");
+    ph.className = hasPhoto ? "pill-ok" : "pill-no";
+    ph.textContent = hasPhoto ? "사진 있음" : "사진 필요";
+
+    var body = $("dangBody").value;
+    var found = detectLinks(body);
+    var warn = $("dangLinkWarn");
+    var ok = $("dangLinkOk");
+    if(!body.trim()){
+      warn.hidden = true; ok.hidden = true;
+    }else if(found.length){
+      warn.hidden = false; ok.hidden = true;
+      warn.innerHTML = "⚠️ <b>외부 링크로 보일 수 있는 표현이 있습니다: " + escapeHtml(found.join(", ")) +
+        "</b><br>당근 소식 본문에 다른 플랫폼 링크를 넣으면 손님을 밖으로 보내는 글로 보여 제재 대상이 될 수 있습니다. 지워 주세요.";
     }else{
-      if(legacyCopy(text)) toast("복사 완료! ChatGPT에 붙여넣으세요 📋");
-      else toast("복사가 안 됐습니다. 프롬프트를 길게 눌러 직접 복사해 주세요", true);
+      warn.hidden = true; ok.hidden = false;
+    }
+  }
+
+  function detectLinks(text){
+    var found = [];
+    var urls = text.match(/(https?:\/\/[^\s]+|www\.[^\s]+|[a-z0-9-]+\.(com|co\.kr|kr|net|shop|store)(\/[^\s]*)?)/gi);
+    if(urls){ urls.forEach(function(u){ if(found.indexOf(u) === -1) found.push(u); }); }
+    ["크몽", "인스타그램", "인스타", "유튜브", "스마트스토어", "네이버블로그", "블로그 주소", "홈페이지 주소"].forEach(function(w){
+      if(text.indexOf(w) > -1 && found.indexOf(w) === -1) found.push(w);
+    });
+    return found;
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function updateBadges(){
+    var blogLen = charLen($("blogBody").value);
+    var placeT = charLen($("placeTitle").value);
+    var placeB = charLen($("placeBody").value);
+    var dangLen = charLen($("dangBody").value);
+    var states = {
+      blog: !blogLen ? "empty" : (blogLen >= 1800 && blogLen <= 2500 ? "ok" : "check"),
+      place: (!placeT && !placeB) ? "empty" : (placeT >= 5 && placeT <= 40 && placeB >= 10 && placeB <= 900 ? "ok" : "check"),
+      danggeun: !dangLen ? "empty" : (dangLen >= 120 && dangLen <= 350 ? "ok" : "check")
+    };
+    TABS.forEach(function(t){
+      var el = $("state-" + t);
+      if(!el) return;
+      el.setAttribute("data-state", states[t]);
+      el.textContent = states[t] === "ok" ? "규격 OK" : (states[t] === "check" ? "확인" : "빈칸");
+    });
+  }
+
+  function updateAllCounters(){
+    DRAFT_FIELDS.forEach(updateCounter);
+    updateDangChecks();
+    updateBadges();
+  }
+
+  /* 초안 저장·복원 */
+  function saveDrafts(){
+    try{
+      var d = {};
+      DRAFT_FIELDS.forEach(function(id){ d[id] = $(id).value; });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    }catch(err){ /* 무시 */ }
+  }
+
+  function restoreDrafts(){
+    try{
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if(!raw) return false;
+      var d = JSON.parse(raw);
+      var any = false;
+      DRAFT_FIELDS.forEach(function(id){
+        if(typeof d[id] === "string"){
+          $(id).value = d[id];
+          if(d[id].trim()) any = true;
+        }
+      });
+      return any;
+    }catch(err){ return false; }
+  }
+
+  DRAFT_FIELDS.forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      updateCounter(id);
+      if(id === "dangBody") updateDangChecks();
+      updateBadges();
+      saveDrafts();
+    });
+  });
+
+  /* 발행 체크리스트 */
+  var CHECKS = {};
+  var CHECK_KEYS = ["copy", "open", "pub"];
+
+  function loadChecks(){
+    try{
+      var raw = localStorage.getItem(CHECK_KEY);
+      if(raw) CHECKS = JSON.parse(raw) || {};
+    }catch(err){ CHECKS = {}; }
+    TABS.forEach(function(t){
+      if(!CHECKS[t]) CHECKS[t] = { copy: false, open: false, pub: false };
+    });
+  }
+
+  function saveChecks(){
+    try{ localStorage.setItem(CHECK_KEY, JSON.stringify(CHECKS)); }catch(err){ /* 무시 */ }
+  }
+
+  function paintChecks(ch){
+    var st = CHECKS[ch] || {};
+    var n = 0;
+    CHECK_KEYS.forEach(function(k){
+      var inp = document.querySelector('input[data-ch="' + ch + '"][data-k="' + k + '"]');
+      if(!inp) return;
+      inp.checked = !!st[k];
+      if(st[k]) n++;
+      var li = inp.closest("li");
+      if(li) li.classList.toggle("done", !!st[k]);
+    });
+    var p = $("chk-" + ch + "-progress");
+    if(p) p.textContent = n + "/3";
+    var wrap = $("publish-" + ch);
+    if(wrap) wrap.classList.toggle("complete", n === 3);
+  }
+
+  function setCheck(ch, k, v){
+    if(!CHECKS[ch]) CHECKS[ch] = { copy: false, open: false, pub: false };
+    CHECKS[ch][k] = !!v;
+    saveChecks();
+    paintChecks(ch);
+  }
+
+  document.querySelectorAll(".chk input[type=checkbox]").forEach(function(inp){
+    inp.addEventListener("change", function(){
+      setCheck(inp.getAttribute("data-ch"), inp.getAttribute("data-k"), inp.checked);
+      if(inp.checked && inp.getAttribute("data-k") === "pub"){
+        toast("발행 완료! 다음 소식도 이렇게 3분이면 됩니다 👏");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-opened]").forEach(function(a){
+    a.addEventListener("click", function(){
+      setCheck(a.getAttribute("data-opened"), "open", true);
+    });
+  });
+
+  document.querySelectorAll("[data-reset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var ch = btn.getAttribute("data-reset");
+      CHECKS[ch] = { copy: false, open: false, pub: false };
+      saveChecks();
+      paintChecks(ch);
+      toast("발행 체크를 새로 시작합니다");
+    });
+  });
+
+  /* 복사 버튼 */
+  function channelText(ch){
+    if(ch === "blog"){
+      var t = $("blogTitle").value.trim();
+      var b = $("blogBody").value.trim();
+      var g = $("blogTags").value.trim();
+      return [t, b, g].filter(Boolean).join("\n\n");
+    }
+    if(ch === "place"){
+      var pt = $("placeTitle").value.trim();
+      var pb = $("placeBody").value.trim();
+      return [pt, pb].filter(Boolean).join("\n\n");
+    }
+    return $("dangBody").value.trim();
+  }
+
+  document.querySelectorAll("[data-copyprompt]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var ch = btn.getAttribute("data-copyprompt");
+      var el = $("prompt-" + ch);
+      var text = el && el.value.trim();
+      if(!text){ toast("먼저 [3종 프롬프트 만들기]를 눌러 주세요", true); return; }
+      copyToClipboard(text, function(){ toast("이 채널 프롬프트를 복사했습니다 📋"); });
+    });
+  });
+
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-copy");
+      var ch = (key === "blog" || key === "place" || key === "danggeun") ? key : FIELD_CHANNEL[key];
+      var text = (key === "blog" || key === "place" || key === "danggeun") ? channelText(key) : $(key).value.trim();
+      if(!text){ toast("아직 내용이 없습니다 — AI 답변을 붙여넣어 주세요", true); return; }
+
+      if(ch === "place" && charLen($("placeBody").value) > 900){
+        toast("본문이 900자를 넘어 등록이 안 될 수 있습니다. 복사는 했으니 줄여 주세요", true);
+      }
+
+      copyToClipboard(text, function(){
+        toast("복사 완료! 해당 앱에 붙여넣으세요 📋");
+        setCheck(ch, "copy", true);
+      });
+    });
+  });
+
+  /* ─────────────────────────────────────────
+     AI 답변 자동 분배
+  ═════════════════════════════════════════ */
+  function normalizeTags(s){
+    return s.split(/[\s,]+/).filter(Boolean).map(function(t){
+      return t.charAt(0) === "#" ? t : "#" + t;
+    }).join(" ");
+  }
+
+  function cleanLine(s){
+    return s.replace(/^\s+|\s+$/g, "")
+      .replace(/^["'“”‘’]|["'“”‘’]$/g, "")
+      .replace(/\s*\([^)]*\)\s*$/, "")
+      .trim();
+  }
+
+  function parseSection(raw){
+    var lines = raw.replace(/\*\*/g, "").split("\n");
+    var out = { title: "", body: "", tags: "", alts: [] };
+    var bodyLines = [], tagLines = [], mode = "";
+    lines.forEach(function(line){
+      var t = line.trim();
+      var mAlt = t.match(/^제목\s*([2-9])\s*[:：]\s*(.+)$/);
+      var mTitle = t.match(/^제목\s*1?\s*[:：]\s*(.+)$/);
+      var mBody = t.match(/^(본문|내용)\s*[:：]?\s*$/);
+      var mTags = t.match(/^해시태그\s*[:：]?\s*(.*)$/);
+      if(mAlt){ out.alts.push(cleanLine(mAlt[2])); return; }
+      if(mTitle){ out.title = cleanLine(mTitle[1]); if(!mode) mode = "body"; return; }
+      if(mBody){ mode = "body"; return; }
+      if(mTags){ mode = "tags"; if(mTags[1].trim()) tagLines.push(mTags[1].trim()); return; }
+      if(mode === "tags"){ tagLines.push(t); return; }
+      if(t){ mode = mode || "body"; }
+      if(mode === "body") bodyLines.push(line);
+    });
+    out.body = bodyLines.join("\n").replace(/^\s*\n+|\n+$/g, "").trim();
+    out.tags = tagLines.join(" ").replace(/\s+/g, " ").trim();
+    return out;
+  }
+
+  function parseChannels(raw){
+    var text = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var res = {}, marks = [], m;
+    var re = /\[[^\]\n]{0,16}(블로그|플레이스|당근)[^\]\n]{0,16}\]/g;
+    while((m = re.exec(text))){
+      marks.push({ start: m.index, end: m.index + m[0].length, ch: m[1] });
+    }
+    if(!marks.length){
+      var re2 = /^[ \t>*#■-]*(네이버\s*)?(블로그|플레이스|당근)(\s*(새소식|소식|비즈프로필))?\s*$/gm;
+      while((m = re2.exec(text))){
+        marks.push({ start: m.index, end: m.index + m[0].length, ch: m[2] });
+      }
+    }
+    if(!marks.length) return res;
+    marks.sort(function(a, b){ return a.start - b.start; });
+    marks.forEach(function(mk, i){
+      var stop = i + 1 < marks.length ? marks[i + 1].start : text.length;
+      var chunk = text.slice(mk.end, stop);
+      var key = mk.ch === "블로그" ? "blog" : (mk.ch === "플레이스" ? "place" : "danggeun");
+      var sec = parseSection(chunk);
+      if(sec.body || sec.title){ res[key] = sec; }
+    });
+    return res;
+  }
+
+  function renderAlts(alts){
+    var box = $("blogTitleAlts");
+    box.textContent = "";
+    if(!alts || !alts.length){ box.hidden = true; return; }
+    var lb = document.createElement("span");
+    lb.className = "alt-lb";
+    lb.textContent = "다른 제목안";
+    box.appendChild(lb);
+    alts.slice(0, 3).forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "alt-btn";
+      b.textContent = t;
+      b.addEventListener("click", function(){
+        $("blogTitle").value = t;
+        updateCounter("blogTitle");
+        updateBadges();
+        saveDrafts();
+        toast("제목을 바꿨습니다");
+      });
+      box.appendChild(b);
+    });
+    box.hidden = false;
+  }
+
+  function applySection(ch, sec){
+    if(ch === "blog"){
+      $("blogTitle").value = sec.title || "";
+      $("blogBody").value = sec.body || "";
+      $("blogTags").value = sec.tags ? normalizeTags(sec.tags) : "";
+      renderAlts(sec.alts);
+    }else if(ch === "place"){
+      $("placeTitle").value = sec.title || "";
+      $("placeBody").value = sec.body || "";
+    }else{
+      $("dangBody").value = sec.body || "";
+    }
+    CHECKS[ch] = { copy: false, open: false, pub: false };
+    saveChecks();
+    paintChecks(ch);
+  }
+
+  $("splitBtn").addEventListener("click", function(){
+    var raw = $("aiPaste").value.trim();
+    if(!raw){ toast("AI 답변을 먼저 붙여넣어 주세요", true); return; }
+    var parts = parseChannels(raw);
+    var order = [], filled = 0;
+    if(parts.blog){ applySection("blog", parts.blog); filled++; order.push("blog"); }
+    if(parts.place){ applySection("place", parts.place); filled++; order.push("place"); }
+    if(parts.danggeun){ applySection("danggeun", parts.danggeun); filled++; order.push("danggeun"); }
+    if(!filled){
+      toast("[블로그]·[플레이스]·[당근] 표시를 찾지 못했어요. 탭에 직접 붙여넣어 주세요", true);
+      return;
+    }
+    saveDrafts();
+    updateAllCounters();
+    selectTab(order[0]);
+    if(filled < 3){
+      toast(filled + "개 탭에 담았습니다 — 나머지는 [블로그]·[플레이스]·[당근] 표시를 확인해 주세요");
+    }else{
+      toast("3개 탭에 모두 담았습니다! 글자수를 확인하고 복사하세요 ✨");
     }
   });
+
+  $("aiPasteClear").addEventListener("click", function(){
+    if(!$("aiPaste").value.trim()) return;
+    $("aiPaste").value = "";
+    toast("붙여넣은 내용을 지웠습니다");
+  });
+
+  /* ─────────────────────────────────────────
+     당근 1:1 크롭
+  ═════════════════════════════════════════ */
+  var CW = 1080, CH = 1080;
+  var cropCanvas = $("cropCanvas");
+  var cropCtx = cropCanvas ? cropCanvas.getContext("2d") : null;
+  var cropImg = null;
+  var cropPhotoId = "";
+  var cropZoom = 1;
+  var cropOff = { x: 0, y: 0 };
+  var dragState = null;
+
+  function pickDefaultPhotoId(){
+    var after = photos.filter(function(p){ return p.role === ROLES[2]; })[0];
+    return (after || photos[0]).id;
+  }
+
+  function loadCropPhoto(id){
+    var p = null;
+    for(var i = 0; i < photos.length; i++){ if(photos[i].id === id){ p = photos[i]; break; } }
+    cropImg = null;
+    if(!p){ drawCrop(); return; }
+    var im = new Image();
+    im.onload = function(){
+      cropImg = im;
+      cropZoom = 1;
+      cropOff = { x: 0, y: 0 };
+      $("cropZoom").value = "1";
+      drawCrop();
+    };
+    im.onerror = function(){ cropImg = null; drawCrop(); };
+    im.src = p.url;
+  }
+
+  function drawCrop(){
+    if(!cropCtx) return;
+    cropCtx.clearRect(0, 0, CW, CH);
+    if(!cropImg){
+      cropCtx.fillStyle = "#f3efe6";
+      cropCtx.fillRect(0, 0, CW, CH);
+      return;
+    }
+    var base = Math.max(CW / cropImg.naturalWidth, CH / cropImg.naturalHeight);
+    var s = base * cropZoom;
+    var dw = cropImg.naturalWidth * s;
+    var dh = cropImg.naturalHeight * s;
+    var maxX = Math.max(0, (dw - CW) / 2);
+    var maxY = Math.max(0, (dh - CH) / 2);
+    cropOff.x = Math.max(-maxX, Math.min(maxX, cropOff.x));
+    cropOff.y = Math.max(-maxY, Math.min(maxY, cropOff.y));
+    var x = (CW - dw) / 2 + cropOff.x;
+    var y = (CH - dh) / 2 + cropOff.y;
+    cropCtx.fillStyle = "#ffffff";
+    cropCtx.fillRect(0, 0, CW, CH);
+    cropCtx.drawImage(cropImg, x, y, dw, dh);
+  }
+
+  function refreshCropOptions(){
+    var sel = $("cropPick");
+    if(!sel) return;
+    sel.textContent = "";
+    if(!photos.length){
+      sel.disabled = true;
+      $("cropStage").hidden = true;
+      $("cropTools").hidden = true;
+      $("cropEmpty").hidden = false;
+      cropImg = null;
+      cropPhotoId = "";
+      drawCrop();
+      return;
+    }
+    sel.disabled = false;
+    $("cropStage").hidden = false;
+    $("cropTools").hidden = false;
+    $("cropEmpty").hidden = true;
+
+    photos.forEach(function(p, i){
+      var o = document.createElement("option");
+      o.value = p.id;
+      o.textContent = (i + 1) + "컷 · " + p.role;
+      sel.appendChild(o);
+    });
+
+    var exists = photos.some(function(p){ return p.id === cropPhotoId; });
+    var next = exists ? cropPhotoId : pickDefaultPhotoId();
+    var changed = next !== cropPhotoId;
+    sel.value = next;
+    cropPhotoId = next;
+    if(changed || !cropImg) loadCropPhoto(next);
+    else drawCrop();
+  }
+
+  var cropPick = $("cropPick");
+  if(cropPick){
+    cropPick.addEventListener("change", function(){
+      cropPhotoId = cropPick.value;
+      cropZoom = 1;
+      $("cropZoom").value = "1";
+      cropOff = { x: 0, y: 0 };
+      loadCropPhoto(cropPhotoId);
+    });
+  }
+
+  var cropZoomEl = $("cropZoom");
+  if(cropZoomEl){
+    cropZoomEl.addEventListener("input", function(){
+      cropZoom = parseFloat(cropZoomEl.value) || 1;
+      drawCrop();
+    });
+  }
+
+  var cropCenter = $("cropCenter");
+  if(cropCenter){
+    cropCenter.addEventListener("click", function(){
+      cropZoom = 1;
+      cropOff = { x: 0, y: 0 };
+      $("cropZoom").value = "1";
+      drawCrop();
+      toast("가운데로 맞췄습니다");
+    });
+  }
+
+  if(cropCanvas){
+    cropCanvas.addEventListener("pointerdown", function(e){
+      if(!cropImg) return;
+      dragState = { x: e.clientX, y: e.clientY, ox: cropOff.x, oy: cropOff.y };
+      try{ cropCanvas.setPointerCapture(e.pointerId); }catch(err){}
+      e.preventDefault();
+    });
+    cropCanvas.addEventListener("pointermove", function(e){
+      if(!dragState || !cropImg) return;
+      var rect = cropCanvas.getBoundingClientRect();
+      var k = CW / rect.width;
+      cropOff.x = dragState.ox + (e.clientX - dragState.x) * k;
+      cropOff.y = dragState.oy + (e.clientY - dragState.y) * k;
+      drawCrop();
+      e.preventDefault();
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){
+      cropCanvas.addEventListener(ev, function(){ dragState = null; });
+    });
+  }
+
+  var cropSave = $("cropSave");
+  if(cropSave){
+    cropSave.addEventListener("click", function(){
+      if(!cropImg){ toast("먼저 사진을 골라 주세요", true); return; }
+      drawCrop();
+      var d = new Date();
+      var stamp = d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2);
+      cropCanvas.toBlob(function(blob){
+        if(!blob){ toast("이미지를 저장하지 못했습니다", true); return; }
+        var a = document.createElement("a");
+        var url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = "당근_소식_1x1_" + stamp + ".jpg";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+        toast("1:1 사진을 JPG로 저장했습니다 📥");
+      }, "image/jpeg", 0.92);
+    });
+  }
 
   /* ─────────────────────────────────────────
      시작
   ───────────────────────────────────────── */
+  loadChecks();
   restoreFields();
   renderPhotos();
+  TABS.forEach(paintChecks);
+
+  var hasDrafts = restoreDrafts();
+  if(hasDrafts){
+    $("outputWrap").hidden = false;
+    fillChannelPrompts();
+    var firstDraft = "blog";
+    if(!$("blogBody").value.trim()){
+      if($("placeBody").value.trim()) firstDraft = "place";
+      else if($("dangBody").value.trim()) firstDraft = "danggeun";
+    }
+    selectTab(firstDraft);
+  }else{
+    selectTab("blog");
+  }
+  updateAllCounters();
 })();
 </script>
 </body>
