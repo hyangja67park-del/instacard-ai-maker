@@ -1616,6 +1616,13 @@
 
   $("copyBtn").addEventListener("click", function(){
     var text = $("promptOut").value || lastPrompt;
+    if(!text){
+      lastPrompt = buildMasterPrompt();
+      $("promptOut").value = lastPrompt;
+      fillChannelPrompts();
+      updateMeta();
+      text = lastPrompt;
+    }
     if(!text){ toast("먼저 프롬프트를 만들어 주세요", true); return; }
     copyToClipboard(text, function(){
       toast("3종 프롬프트 복사 완료! ChatGPT에 붙여넣으세요 📋");
@@ -2263,7 +2270,10 @@
   var hasDrafts = restoreDrafts();
   if(hasDrafts){
     $("outputWrap").hidden = false;
+    lastPrompt = buildMasterPrompt();
+    $("promptOut").value = lastPrompt;
     fillChannelPrompts();
+    updateMeta();
     var firstDraft = "blog";
     if(!$("blogBody").value.trim()){
       if($("placeBody").value.trim()) firstDraft = "place";
